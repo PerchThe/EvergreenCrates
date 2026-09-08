@@ -1,0 +1,478 @@
+gui:
+  title: "&#E74EA4&lTag Crate"
+  reward-rows: 3
+  border-material: BLACK_STAINED_GLASS_PANE
+
+block:
+  positions:
+    - "-19,97,-75,Nest"
+
+decay:
+  enabled: true
+  factor: 0.75
+
+key:
+  material: TRIPWIRE_HOOK
+  name: "&#E74EA4&lT&#EB61AF&la&#EE74B9&lg &7Crate Key"
+  lore:
+    - "<gray>Redeem at <#EE74B9>/crates"
+  glow: true
+  hide-flags: true
+  legacy-ids:
+    - "tag"
+    - "evergreen_tag"
+    - "key_tag"
+  legacy-names:
+    - "Crate key"
+  legacy-lores:
+    - "Redeem at /crates"
+
+rewards:
+  tag_cheeseborger:
+    type: COMMAND
+    base-weight: 5.0
+    display-item:
+      material: NAME_TAG
+      name: "<#BA7844>🍔 <#D29240>ᶜ<#E9AC3B>ʰ<#B99E36>ᵉ<#889132>ᵉ<#58832D>ᶻ<#795822>ᵇ<#992C17>ᵒ<#7D3525>ʳ<#603D32>ᵍ<#724936>ᵉ<#845539>ʳ <#A86C40>🍔 <dark_gray>| <bold><white>COMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "crazyvouchers give %player% Aug2026_common_cheeseborger 1"
+
+  tag_coffee_time:
+    type: COMMAND
+    base-weight: 5.0
+    display-item:
+      material: NAME_TAG
+      name: "<#4F2419>☕<#723D27>ƈ<#834A2E>օ<#945734>ʄ<#A5643B>ʄ<#B77042>ɛ<#C87D49>ɛ <#A5643B>ȶ<#945734>ɨ<#834A2E>ʍ<#723D27>ɛ<#603120>☕ <dark_gray>| <bold><white>COMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "crazyvouchers give %player% Aug2026_common_coffee_time 1"
+
+  tag_log:
+    type: COMMAND
+    base-weight: 5.0
+    display-item:
+      material: NAME_TAG
+      name: "<#E43A96>🍄<#E43A96>𝗟<#DC6CA1>𝗢<#CF90AD>𝗚<#BDB1B8>🍄 <dark_gray>| <bold><white>COMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "crazyvouchers give %player% Aug2026_common_log 1"
+
+  tag_mango:
+    type: COMMAND
+    base-weight: 5.0
+    display-item:
+      material: NAME_TAG
+      name: "<#57A93F>ᯓ<#839E34>𝐦<#AF9429>𝐚<#DB891E>𝐧<#E49A17>𝐠<#EDAC0F>𝐨<#FFCE00>ᯓ <dark_gray>| <bold><white>COMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "crazyvouchers give %player% Aug2026_common_mango 1"
+
+  tag_night_owl:
+    type: COMMAND
+    base-weight: 5.0
+    display-item:
+      material: NAME_TAG
+      name: "<#5EB0FF>✩₊˚☾<#62BAE9>𝓃<#63BCE4>𝒾<#64BEDE>𝑔<#65C1D9>𝒽<#66C3D3>𝓉 <#68C8C8>𝑜<#6DC3CC>𝓌<#71BDD0>𝓁<#76B8D4>⁺₊✧ <dark_gray>| <bold><white>COMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "crazyvouchers give %player% Aug2026_common_night_owl 1"
+
+  tag_squirrely:
+    type: COMMAND
+    base-weight: 5.0
+    display-item:
+      material: NAME_TAG
+      name: "<#00A8A8>🐿<#15ABAB>𝘀<#21ADAD>𝗾<#2BB0B0>𝘂<#33B3B3>𝗶<#3AB6B6>𝗿<#41B8B8>𝗿<#47BBBB>𝗲<#4DBEBE>𝗹<#52C1C1>𝗹<#58C4C3>𝘆<#5DC6C6>🐿 <dark_gray>| <bold><white>COMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "crazyvouchers give %player% Aug2026_common_squirrely 1"
+
+  tag_strong:
+    type: COMMAND
+    base-weight: 5.0
+    display-item:
+      material: NAME_TAG
+      name: "<#008C9F>💪<#29A9B5>⬩<bold><#53C6CC>𝕤<#7CE2E2>𝕥<#A5FFF8>𝕣<#8AECE9>𝕠<#6ED9DA>𝕟<#53C6CC>𝕘</bold><#37B2BD>⬩<#1C9FAE>💪 <dark_gray>| <bold><white>COMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "crazyvouchers give %player% Aug2026_common_strong 1"
+
+  tag_trash_bandit:
+    type: COMMAND
+    base-weight: 5.0
+    display-item:
+      material: NAME_TAG
+      name: "<#505050>🐾ᴛʀᴀꜱʜ <#7D7D7D>ʙᴀɴᴅɪᴛ <#3A3939>🗑 <dark_gray>| <bold><white>COMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "crazyvouchers give %player% Aug2026_common_trash_bandit 1"
+
+  tag_holey:
+    type: COMMAND
+    base-weight: 5.0
+    display-item:
+      material: NAME_TAG
+      name: "<#EA6FE7><<#DA69E9>-<#CA63EC>H<#B95EEE>o<#A958F1>l<#9952F3>e<#894CF5>y<#7946F8>-<#6841FA>> <dark_gray>| <bold><white>COMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "crazyvouchers give %player% Aug2026_common_holey 1"
+
+  tag_squire:
+    type: COMMAND
+    base-weight: 5.0
+    display-item:
+      material: NAME_TAG
+      name: "<#CBCBCB>✨<#CFCABB>👑<#D3CAAC>-<#D7C99C>S<#DBC98D>q<#DFC87D>u<#E3C86D>i<#E7C75E>r<#EBC74E>e<#EFC63E>-<#F3C62F>👑<#F7C51F>✨ <dark_gray>| <bold><white>COMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "crazyvouchers give %player% Aug2026_common_squire 1"
+
+  tag_buggin:
+    type: COMMAND
+    base-weight: 2.5
+    display-item:
+      material: NAME_TAG
+      name: "<#FF3B3B>🐛 <#FF9C25>b<#FFCB44>u<#64EB5A>g<#61A0DD>g<#8694DB>i<#AA89DA>n<#CF7DD8>’ 🐛 <dark_gray>| <bold><yellow>UNCOMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "crazyvouchers give %player% Aug2026_uncommon_buggin 1"
+
+  tag_fireflies:
+    type: COMMAND
+    base-weight: 2.5
+    display-item:
+      material: NAME_TAG
+      name: "<#FFE385>⊹<#F8BF6D>𝗳<#EF9A55>𝗶<#E3743D>𝗿<#D54B23>𝗲<#C50000>𝗳<#D12415>𝗹<#DC3924>𝗶<#E84931>𝗲<#F4593D>𝘀<#FF6849>⊹ <dark_gray>| <bold><yellow>UNCOMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "crazyvouchers give %player% Aug2026_uncommon_fireflies 1"
+
+  tag_glowing:
+    type: COMMAND
+    base-weight: 2.5
+    display-item:
+      material: NAME_TAG
+      name: "<#FFBA00>⋆˙✰<#FFD746>𝘨<#FFE05D>𝘭<#FFEA75>𝘰<#FFF38C>𝘸<#FFEC7B>𝘪<#FFE569>𝘯<#FFDE58>𝘨<#FFD746>✰<#FFCF35>˙⋆ <dark_gray>| <bold><yellow>UNCOMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "crazyvouchers give %player% Aug2026_uncommon_glowing 1"
+
+  tag_holy_moly:
+    type: COMMAND
+    base-weight: 2.5
+    display-item:
+      material: NAME_TAG
+      name: "<#FFC861>〘<#FAB755>ɦ<#F5A548>օ<#F0943C>ʟ<#EA832F>ʏ <#E06016>ʍ<#D75626>օ<#CE4D36>ʟ<#C54345>ʏ<#BC3A55>!<#B33065>〙 <dark_gray>| <bold><yellow>UNCOMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "crazyvouchers give %player% Aug2026_uncommon_holy_moly 1"
+
+  tag_ace:
+    type: COMMAND
+    base-weight: 2.5
+    display-item:
+      material: NAME_TAG
+      name: "<#000000>♠<#460000>𝓐<#5D0000>𝓬<#740000>𝓮<#8B0000>♥ <dark_gray>| <bold><yellow>UNCOMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "crazyvouchers give %player% Aug2026_uncommon_ace 1"
+
+  tag_lovely:
+    type: COMMAND
+    base-weight: 2.5
+    display-item:
+      material: NAME_TAG
+      name: "<#9D283F>𖹭 <#9D283F>𝓵<#BB546E>𝓸<#D8809E>𝓿<#F6ACCD>𝓮<#E1788E>𝓵<#CC4550>𝔂 <#B71111>𖹭 <dark_gray>| <bold><yellow>UNCOMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "crazyvouchers give %player% Aug2026_uncommon_lovely 1"
+
+  tag_save_the_bees:
+    type: COMMAND
+    base-weight: 2.5
+    display-item:
+      material: NAME_TAG
+      name: "<#FFCD45>✽ <#FFCD45>ѕ<#ECB037>α<#D99229>ν<#C6751C>є <#A03A00>т<#B0530C>н<#C06B17>є <#DF9C2E>в<#EFB53A>є<#FFCD45>є<#FFCD45>ѕ <#FFCD45>✽ <dark_gray>| <bold><yellow>UNCOMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "crazyvouchers give %player% Aug2026_uncommon_save_bee 1"
+
+  tag_skill_issue:
+    type: COMMAND
+    base-weight: 2.5
+    display-item:
+      material: NAME_TAG
+      name: "<#C10000>⟢<#D2090B>ꜱ<#E41316>ᴋ<#F61B1F>ɪ<#F0293A>ʟ<#EA334C>ʟ <#EA334C>ɪ<#F0293A>ꜱ<#F61B1F>ꜱ<#C41013>ᴜ<#930607>ᴇ<#660000>⟢ <dark_gray>| <bold><yellow>UNCOMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "crazyvouchers give %player% Aug2026_uncommon_skill_issue 1"
+
+  tag_eeper:
+    type: COMMAND
+    base-weight: 2.5
+    display-item:
+      material: NAME_TAG
+      name: "<#F2C6DE>₍<#F2C6DE>^<#F2C6DE>𝘁<#F2C6DE>𝗵<#F0BBD5>𝗲 <#EDA6C4>𝗲<#EB9BBB>𝗲<#E990B3>𝗽<#E785AA>𝗲<#E57AA2>𝗿<#E36F99>^<#E26590>₎<#E05A88>ᶻ<#DE4F7F>ᶻ<#DE4F7F>ᶻ <dark_gray>| <bold><yellow>UNCOMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "crazyvouchers give %player% Aug2026_uncommon_eeper 1"
+
+  tag_smartass:
+    type: COMMAND
+    base-weight: 2.5
+    display-item:
+      material: NAME_TAG
+      name: "<#AE7CFF>⌞<#C276FD>𝔰<#D770FA>𝔪<#EB6AF8>𝔞<#FF64F5>𝔯<#EF69F7>𝔱<#DF6EF9>𝔞<#CE72FB>𝔰<#BE77FD>𝔰<#AE7CFF>⌝ <dark_gray>| <bold><yellow>UNCOMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "crazyvouchers give %player% Aug2026_uncommon_smartass 1"
+
+  tag_yarrr:
+    type: COMMAND
+    base-weight: 2.5
+    display-item:
+      material: NAME_TAG
+      name: "<#3282A9>🚢<#3C88AD>{<#478FB2>𝐘<#5195B6>𝐚<#5B9BBA>𝐫<#65A1BF>𝐫<#70A8C3>𝐫<#7AAEC7>𝐫<#84B4CB>𝐫<#8EBAD0>!<#99C1D4>}<#A3C7D8>☠ <dark_gray>| <bold><yellow>UNCOMMON TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "crazyvouchers give %player% Aug2026_uncommon_yarrr 1"
+
+  tag_believer:
+    type: COMMAND
+    base-weight: 1.25
+    display-item:
+      material: NAME_TAG
+      name: "<#BFBFBF>🛸-<#A2C9A6>B<#93CE99>ҽ<#84D38D>ʅ<#76D880>ι<#67DD74>ҽ<#58E167>ʋ<#49E65B>ҽ<#3BEB4E>ɾ-<#1DF535>👽 <dark_gray>| <bold><gold>RARE TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "crazyvouchers give %player% Aug2026_rare_believer 1"
+
+  tag_stardust:
+    type: COMMAND
+    base-weight: 1.25
+    display-item:
+      material: NAME_TAG
+      name: "<#FFB3B3>⭒ˎˊ<#00D3F1>𝚜<#9BCBF6>𝚝<#DEC0FC>𝚊<#ABD3E1>𝚛<#5FE2C5>𝚍𝚞𝚜𝚝<#5FE2C5>ˏˋ⭒ <dark_gray>| <bold><gold>RARE TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "crazyvouchers give %player% Aug2026_rare_stardust 1"
+
+  tag_yeet:
+    type: COMMAND
+    base-weight: 1.25
+    display-item:
+      material: NAME_TAG
+      name: "<#C1FAFF>。. ᐟ <#8EC4FF>𝕪<#81B7FF>𝕖<#75A9FF>𝕖<#689CFF>𝕥 <#527FF0>⋆˚࿔ <dark_gray>| <bold><gold>RARE TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "crazyvouchers give %player% Aug2026_rare_yeet 1"
+
+  tag_glorp:
+    type: COMMAND
+    base-weight: 1.25
+    display-item:
+      material: NAME_TAG
+      name: "<#67FF4D>≽<#6DFF46>(<#74FF3E>◉<#7AFF37>˕ <#87FF29>◉<#87FF29>≼<#87FF29>マ <dark_gray>| <bold><gold>RARE TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "crazyvouchers give %player% Aug2026_rare_glorp_creature 1"
+
+  tag_chaotic:
+    type: COMMAND
+    base-weight: 1.25
+    display-item:
+      material: NAME_TAG
+      name: "<#468F80>.<#53B4A7>₊<#5FDACE>⊹<#6CFFF5>𝒸<#78FFD5>𝒽<#83FFB6>𝒶<#8FFF96>𝑜<#83FFB6>𝓉<#78FFD5>𝒾<#6CFFF5>𝒸<#5FDACE>⊹<#53B4A7>₊<#468F80>. <dark_gray>| <bold><gold>RARE TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "crazyvouchers give %player% Aug2026_rare_chaotic 1"
+
+  tag_music:
+    type: COMMAND
+    base-weight: 1.25
+    display-item:
+      material: NAME_TAG
+      name: "<#8D21FF>【<#972EFF>▶ <#AC47FF>•<#B654FF>၊<#C160FF>၊<#CB6DFF>|<#D57AFF>|<#E086FF>၊<#EA93FF>|<#EC8EF9>။<#EF89F3>|<#F184ED>|<#F37FE7>။<#F67AE1>၊<#F875DB>|<#FA70D5>။<#FF66C9>】 <dark_gray>| <bold><gold>RARE TAG"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>September Tag Crate, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "crazyvouchers give %player% Aug2026_rare_music 1"

@@ -1,0 +1,106 @@
+package ever.green;
+
+import ever.green.listeners.CrateListener;
+import ever.green.listeners.RewardEditorListener;
+import ever.green.managers.ConfigManager;
+import ever.green.managers.CrateManager;
+import ever.green.utils.ColorUtil;
+import org.bukkit.Bukkit;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.jetbrains.annotations.NotNull;
+
+public final class Crates extends JavaPlugin implements CommandExecutor {
+
+    private ConfigManager configManager;
+    private CrateManager crateManager;
+
+    @Override
+    public void onEnable() {
+        this.configManager = new ConfigManager(this);
+        this.crateManager = new CrateManager(this);
+
+        getServer().getPluginManager().registerEvents(new CrateListener(this), this);
+        getServer().getPluginManager().registerEvents(new RewardEditorListener(this), this);
+
+        if (getCommand("evergreencrates") != null) {
+            getCommand("evergreencrates").setExecutor(this);
+        }
+
+        getLogger().info("EvergreenCrates initialized cleanly.");
+    }
+
+    @Override
+    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command cmd, @NotNull String label, @NotNull String[] args) {
+        if (!sender.hasPermission("evergreencrates.admin")) {
+            sender.sendMessage(ColorUtil.parse("&cNo permission."));
+            return true;
+        }
+
+        if (args.length >= 2 && args[0].equalsIgnoreCase("editrewards")) {
+            if (!(sender instanceof Player player)) {
+                sender.sendMessage("Player only.");
+                return true;
+            }
+            var crate = crateManager.getCrate(args[1]);
+            if (crate == null) {
+                sender.sendMessage(ColorUtil.parse("&cCrate not found: " + args[1]));
+                return true;
+            }
+            player.openInventory(crateManager.createEditorInventory(crate));
+            return true;
+        }
+
+        if (args.length >= 2 && args[0].equalsIgnoreCase("preview")) {
+            if (!(sender instanceof Player player)) {
+                sender.sendMessage("Player only.");
+                return true;
+            }
+            var crate = crateManager.getCrate(args[1]);
+            if (crate == null) {
+                sender.sendMessage(ColorUtil.parse("&cCrate not found: " + args[1]));
+                return true;
+            }
+            player.openInventory(crateManager.generatePreviewInventory(crate, player));
+            return true;
+        }
+
+        if (args.length >= 3 && args[0].equalsIgnoreCase("givekey")) {
+            Player target = Bukkit.getPlayer(args[1]);
+            if (target == null) {
+                sender.sendMessage(ColorUtil.parse("&cPlayer offline."));
+                return true;
+            }
+            var crate = crateManager.getCrate(args[2]);
+            if (crate == null) {
+                sender.sendMessage(ColorUtil.parse("&cCrate not found."));
+                return true;
+            }
+            int amount = args.length >= 4 ? Integer.parseInt(args[3]) : 1;
+            ItemStack key = crateManager.buildKey(crate);
+            key.setAmount(amount);
+            target.getInventory().addItem(key);
+            sender.sendMessage(ColorUtil.parse("&aGave &f" + amount + "x &a" + args[2] + " key to &f" + target.getName()));
+            return true;
+        }
+
+        if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
+            crateManager.loadCrates();
+            sender.sendMessage(ColorUtil.parse("&aCrates reloaded."));
+            return true;
+        }
+
+        sender.sendMessage(ColorUtil.parse("&e/crates editrewards <cratename>"));
+        sender.sendMessage(ColorUtil.parse("&e/crates givekey <player> <cratename> [amount]"));
+        sender.sendMessage(ColorUtil.parse("&e/crates preview <cratename>"));
+        sender.sendMessage(ColorUtil.parse("&e/crates reload"));
+        return true;
+    }
+
+    public ConfigManager getConfigManager() { return configManager; }
+    public CrateManager getCrateManager() { return crateManager; }
+}

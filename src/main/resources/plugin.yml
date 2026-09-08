@@ -1,16 +1,9 @@
-name: PerchEggs
-version: 1.0.0
-main: me.perch.Eggs
-api-version: 1.21
-author: KayaLambrex
-permissions:
-  percheggs.use:
-    description: Allows using the Perch Eggs
-    default: true
-  percheggs.admin:
-    description: Allows giving Perch Eggs
-    default: op
+name: EvergreenCrates
+version: '${project.version}'
+main: ever.green.Crates
+api-version: '1.20'
 commands:
-  percheggs:
-    description: Main command for PerchEggs
-    usage: /percheggs give <singleuse|multipleuse> [amount]
+  evergreencrates:
+    description: Master crate configuration and management command.
+    aliases: [crate, ecr]
+    permission: evergreencrates.admin

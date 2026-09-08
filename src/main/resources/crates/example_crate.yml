@@ -1,0 +1,31 @@
+gui:
+  title: "&8Example Crate"
+  reward-rows: 3 # Options: 1, 2, or 3
+  border-material: BLACK_STAINED_GLASS_PANE
+
+decay:
+  enabled: true
+  factor: 0.8 # New weight = baseWeight * (factor ^ times_won)
+
+key:
+  material: TRIPWIRE_HOOK
+  name: "&aExample Key"
+  lore:
+    - "&7Right-click a crate to open!"
+  glow: true
+  hide-flags: true
+  legacy-ids:
+    - "example"
+    - "example_key"
+
+rewards:
+  '1':
+    type: COMMAND
+    base-weight: 100
+    commands:
+      - "eco give %player% 500"
+    display-item:
+      material: GOLD_INGOT
+      name: "&6$500 Cash"
+      lore:
+        - "&7Chance: &e%chance%%"

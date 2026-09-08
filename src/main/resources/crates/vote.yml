@@ -1,0 +1,488 @@
+gui:
+  title: "&#348D98&lVote Crate"
+  reward-rows: 3
+  border-material: BLACK_STAINED_GLASS_PANE
+
+block:
+  positions:
+    - "-14,97,-70,Nest"
+
+decay:
+  enabled: true
+  factor: 0.90
+
+key:
+  material: TRIPWIRE_HOOK
+  name: "&#348D98&lV&#3CA0AC&lo&#43B3C1&lt&#4BC6D5&le &7Crate Key"
+  lore:
+    - "<gray>Redeem at <#4BC6D5>/crates"
+  glow: true
+  hide-flags: true
+  legacy-ids:
+    - "vote"
+    - "evergreen_vote"
+    - "perch_key_vote"
+  legacy-names:
+    - "Crate key"
+  legacy-lores:
+    - "Redeem at /crates"
+
+rewards:
+  misc_trackers:
+    type: COMMAND
+    base-weight: 65.5
+    display-item:
+      material: COMPASS
+      name: "<bold><#48AB76>R<#4CAC79>a<#50AD7B>n<#54AD7E>d<#58AE80>o<#5CAF83>m <#65B088>T<#69B18A>r<#6DB28D>a<#71B38F>c<#75B392>k<#79B494>e<#7DB597>r <dark_gray>| <white>Misc. Trackers"
+      lore:
+        - "<gray>Receive one of the trackers below:"
+        - "<dark_gray>• <white>Distance Sneaked"
+        - "<dark_gray>• <white>Villager Trades"
+        - "<dark_gray>• <white>Blocks Placed"
+        - "<dark_gray>• <white>XP Collected"
+        - "<dark_gray>• <white>Fall Damage"
+        - "<dark_gray>• <white>Food Eaten"
+        - "<dark_gray>• <white>Jumps"
+        - ""
+        - "<#7DB597>Right click <gray>to redeem."
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "voucher give evergreen_randomtrackermisc 1 %player%"
+
+  claimblocks_100:
+    type: COMMAND
+    base-weight: 1115.0
+    display-item:
+      material: MAP
+      name: "<#48AB76>Voucher <dark_gray>» <white>100 <gray>Claim Blocks"
+      lore:
+        - "<gray>Used to create and expand claims."
+        - "<white>Right click <gray>to redeem."
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "voucher give evergreen_ClaimBlocks 1 %player% 100"
+
+  claimblocks_250:
+    type: COMMAND
+    base-weight: 1014.0
+    display-item:
+      material: MAP
+      name: "<#48AB76>Voucher <dark_gray>» <white>250 <gray>Claim Blocks"
+      lore:
+        - "<gray>Used to create and expand claims."
+        - "<white>Right click <gray>to redeem."
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "voucher give evergreen_ClaimBlocks 1 %player% 250"
+
+  claimblocks_500:
+    type: COMMAND
+    base-weight: 912.0
+    display-item:
+      material: MAP
+      name: "<#48AB76>Voucher <dark_gray>» <white>500 <gray>Claim Blocks"
+      lore:
+        - "<gray>Used to create and expand claims."
+        - "<white>Right click <gray>to redeem."
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "voucher give evergreen_ClaimBlocks 1 %player% 500"
+
+  banknote_250:
+    type: COMMAND
+    base-weight: 811.0
+    display-item:
+      material: PAPER
+      name: "<#48AB76>Voucher <dark_gray>» <white>$250 <gray>Bank-note"
+      lore:
+        - "<gray>Balance to take part in our economy!"
+        - "<white>Right click <gray>to redeem."
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "voucher give evergreen_Money 1 %player% 250"
+
+  banknote_500:
+    type: COMMAND
+    base-weight: 709.0
+    display-item:
+      material: PAPER
+      name: "<#48AB76>Voucher <dark_gray>» <white>$500 <gray>Bank-note"
+      lore:
+        - "<gray>Balance to take part in our economy!"
+        - "<white>Right click <gray>to redeem."
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "voucher give evergreen_Money 1 %player% 500"
+
+  banknote_1000:
+    type: COMMAND
+    base-weight: 608.0
+    display-item:
+      material: PAPER
+      name: "<#48AB76>Voucher <dark_gray>» <white>$1000 <gray>Bank-note"
+      lore:
+        - "<gray>Balance to take part in our economy!"
+        - "<white>Right click <gray>to redeem."
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "voucher give evergreen_Money 1 %player% 1000"
+
+  artist_bundle:
+    type: COMMAND
+    base-weight: 102.0
+    display-item:
+      material: CHEST
+      name: "<#48AB76>Bundle <dark_gray>» <white>Artist Bundle"
+      lore:
+        - "<gray>This bundle consists of:"
+        - "<dark_gray>• <white>1x <gray>Easel"
+        - "<dark_gray>• <white>1x <gray>Canvas"
+        - "<dark_gray>• <white>1x <gray>Paintbrush"
+        - "<dark_gray>• <gray>Basic set of Dye"
+        - ""
+        - "<white>Right click <gray>to redeem."
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "voucher give evergreen_Bundle_Artist 1 %player% 1"
+
+  tag_verdant:
+    type: COMMAND
+    base-weight: 10.0
+    display-item:
+      material: NAME_TAG
+      name: "<#2D7731>⸙<#348538>🍃 <#42A247>ᴠ<#48B04F>ᴇ<#4FBE56>ʀ<#56CD5E>ᴅ<#5DDB65>ᴀ<#56CD5E>ɴ<#4FBE56>ᴛ <#42A247>🍃<#3B9440>⸙"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>Vote Crate Tag, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "crazyvouchers give %player% Tag_Votecrate2026_verdant 1"
+
+  tag_floral:
+    type: COMMAND
+    base-weight: 10.0
+    display-item:
+      material: NAME_TAG
+      name: "<#F2C6DE>°<#F0A8CF>❀<#EE8BC1>⋆ <#EA4FA3>𝚏<#EC6DB2>𝚕<#EE8BC1>𝚘<#F0A8CF>𝚛<#F2C6DE>𝚊<#EF9ECA>𝚕 <#EA4FA3>⋆<#EC6DB2>❀<#EE8BC1>°"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>Vote Crate Tag, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "crazyvouchers give %player% Tag_Votecrate2026_floral 1"
+
+  tag_flowing:
+    type: COMMAND
+    base-weight: 10.0
+    display-item:
+      material: NAME_TAG
+      name: "<#6580F3>˚‧︵‿<#2743BC>ｆ<#4862CF>ｌ<#6A80E2>ｏ<#8B9FF5>ｗ<#7288E7>ｉ<#5971D9>ｎ<#405ACA>ｇ<#2743BC>‿︵‧˚"
+      lore:
+        - "<white>Right click <gray>to redeem."
+        - "<gray>Use <white>/tags <gray>to equip!"
+        - ""
+        - "<gray>Vote Crate Tag, 2026"
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "crazyvouchers give %player% Tag_Votecrate2026_flowing 1"
+
+  tag_crate_key:
+    type: COMMAND
+    base-weight: 8.0
+    display-item:
+      material: TRIPWIRE_HOOK
+      name: "<bold><#E74EA4>T<#EB61AF>a<#EE74B9>g <#A1A1A1>Crate key"
+      lore:
+        - "<gray>Redeem at <#EE74B9>/crates"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "keygivetag %player%"
+
+  evergreen_crate_key:
+    type: COMMAND
+    base-weight: 6.0
+    display-item:
+      material: TRIPWIRE_HOOK
+      name: "<bold><#48AB76>E<#4FAC7A>v<#55AE7E>e<#5CAF82>r<#63B087>g<#69B18B>r<#70B38F>e<#76B493>e<#7DB597>n <#A1A1A1>Crate key"
+      lore:
+        - "<gray>Redeem at <#48AB76>/crates"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "keygiveperch %player%"
+
+  evergreen_keyall:
+    type: COMMAND
+    base-weight: 3.0
+    display-item:
+      material: TRIPWIRE_HOOK
+      name: "<#3E8F63>Voucher <dark_gray>» <#3E8F63>Evergreen <gray>Crate Key-all"
+      lore:
+        - "<gray>Gives everyone online an <#3E8F63>Evergreen<gray> crate key."
+        - "<white>Right click <gray>to redeem."
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "perchkeyallcrate %player%"
+      - "voucher give evergreen_Keyall_evergreen 1 %player%"
+
+  mcmmo_boost:
+    type: COMMAND
+    base-weight: 3.9
+    display-item:
+      material: PAPER
+      name: "<#48AB76>Voucher <dark_gray>» <white>Global 2x mcMMO XP Boost <gray>(1 hour)"
+      lore:
+        - "<gray>Server wide McMMO booster for all current players online"
+        - "<white>Right click <gray>to redeem."
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "voucher give evergreen_xpboost_mcmmo_100 1 %player%"
+
+  nether_star:
+    type: COMMAND
+    base-weight: 60.0
+    display-item:
+      material: NETHER_STAR
+      name: "<yellow>Nether Star"
+      lore:
+        - "<white>Chance: %chance%%"
+    commands:
+      - "give %player% nether_star 1"
+
+  budding_amethyst_1:
+    type: COMMAND
+    base-weight: 340.0
+    display-item:
+      material: BUDDING_AMETHYST
+      name: "<light_purple>Budding Amethyst"
+      lore:
+        - "<white>Chance: %chance%%"
+    commands:
+      - "give %player% budding_amethyst 1"
+
+  budding_amethyst_2:
+    type: COMMAND
+    base-weight: 300.0
+    display-item:
+      material: BUDDING_AMETHYST
+      name: "<light_purple>2x Budding Amethyst"
+      lore:
+        - "<white>Chance: %chance%%"
+    commands:
+      - "give %player% budding_amethyst 2"
+
+  mob_egg_uses_1_x5:
+    type: COMMAND
+    base-weight: 100.0
+    display-item:
+      material: BROWN_EGG
+      name: "<#48AB76>Mob Egg <white>(Uses: <#7DB597>1<white>) <dark_gray>x5"
+      lore:
+        - "<#7DB597>Right Click <white>a mob to catch it!"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "percheggs give multipleuse 1 1 %player%"
+      - "percheggs give multipleuse 1 1 %player%"
+      - "percheggs give multipleuse 1 1 %player%"
+      - "percheggs give multipleuse 1 1 %player%"
+      - "percheggs give multipleuse 1 1 %player%"
+
+  mob_egg_uses_1_x4:
+    type: COMMAND
+    base-weight: 120.0
+    display-item:
+      material: BROWN_EGG
+      name: "<#48AB76>Mob Egg <white>(Uses: <#7DB597>1<white>) <dark_gray>x4"
+      lore:
+        - "<#7DB597>Right Click <white>a mob to catch it!"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "percheggs give multipleuse 1 1 %player%"
+      - "percheggs give multipleuse 1 1 %player%"
+      - "percheggs give multipleuse 1 1 %player%"
+      - "percheggs give multipleuse 1 1 %player%"
+
+  mob_egg_uses_1_x3:
+    type: COMMAND
+    base-weight: 140.0
+    display-item:
+      material: BROWN_EGG
+      name: "<#48AB76>Mob Egg <white>(Uses: <#7DB597>1<white>) <dark_gray>x3"
+      lore:
+        - "<#7DB597>Right Click <white>a mob to catch it!"
+        - ""
+        - "<white>Chance: %chance%%"
+      glow: true
+    commands:
+      - "percheggs give multipleuse 1 1 %player%"
+      - "percheggs give multipleuse 1 1 %player%"
+      - "percheggs give multipleuse 1 1 %player%"
+
+  widows_bough:
+    type: COMMAND
+    base-weight: 10.0
+    display-item:
+      material: DIAMOND_AXE
+      name: "<#398C1D>🪓<#45962A> <bold><#51A037>̆<#5EAA44>｡<#6AB451>˚<#76BD5F> <#82C76C>W<#8FD179>i<#9BDB86>d<#A7E593>o<#A4E490>w<#A1E38C>'<#9EE289>s<#9CE285> <#99E182>B<#96E07E>o<#93DF7B>u<#90DE77>g<#86D56D>h<#7DCC63> <#73C359>˚<#69BA4F>｡<#60B045>̆<#56A73B> </bold><#4C9E31>🪓"
+      lore:
+        - "<#F5EFFE>݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ ."
+        - ""
+        - "<#F5EFFE>      Every tree it fells"
+        - "<#F5EFFE>         leaves a scar"
+        - "<#F5EFFE>       upon the forest."
+        - ""
+        - "<#F5EFFE>݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ ."
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "unbreakabletools %player%"
+      - "give %player% diamond_axe[custom_name='[{\"color\":\"#398C1D\",\"bold\":false,\"text\":\"🪓\"},{\"color\":\"#45962A\",\"bold\":false,\"text\":\" \"},{\"color\":\"#51A037\",\"bold\":true,\"text\":\"̆\"},{\"color\":\"#5EAA44\",\"bold\":true,\"text\":\"｡\"},{\"color\":\"#6AB451\",\"bold\":true,\"text\":\"˚\"},{\"color\":\"#76BD5F\",\"bold\":true,\"text\":\" \"},{\"color\":\"#82C76C\",\"bold\":true,\"text\":\"W\"},{\"color\":\"#8FD179\",\"bold\":true,\"text\":\"i\"},{\"color\":\"#9BDB86\",\"bold\":true,\"text\":\"d\"},{\"color\":\"#A7E593\",\"bold\":true,\"text\":\"o\"},{\"color\":\"#A4E490\",\"bold\":true,\"text\":\"w\"},{\"color\":\"#A1E38C\",\"bold\":true,\"text\":\"\\'\"},{\"color\":\"#9EE289\",\"bold\":true,\"text\":\"s\"},{\"color\":\"#9CE285\",\"bold\":true,\"text\":\" \"},{\"color\":\"#99E182\",\"bold\":true,\"text\":\"B\"},{\"color\":\"#96E07E\",\"bold\":true,\"text\":\"o\"},{\"color\":\"#93DF7B\",\"bold\":true,\"text\":\"u\"},{\"color\":\"#90DE77\",\"bold\":true,\"text\":\"g\"},{\"color\":\"#86D56D\",\"bold\":true,\"text\":\"h\"},{\"color\":\"#7DCC63\",\"bold\":true,\"text\":\" \"},{\"color\":\"#73C359\",\"bold\":true,\"text\":\"˚\"},{\"color\":\"#69BA4F\",\"bold\":true,\"text\":\"｡\"},{\"color\":\"#60B045\",\"bold\":true,\"text\":\"̆\"},{\"color\":\"#56A73B\",\"bold\":true,\"text\":\" \"},{\"color\":\"#4C9E31\",\"bold\":false,\"text\":\"🪓\"}]',lore=['[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ .\",\"italic\":false}]','[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"      Every tree it fells\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"         leaves a scar\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"       upon the forest.\",\"italic\":false}]','[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ .\",\"italic\":false}]'],unbreakable={}] 1"
+
+  verdant_hand:
+    type: COMMAND
+    base-weight: 10.0
+    display-item:
+      material: DIAMOND_HOE
+      name: "<bold><#398C1D>🌱<#47972C> <#55A23B>̆<#62AD49>｡<#70B958>˚<#7EC467> <#8CCF76>V<#99DA84>e<#A7E593>r<#A4E490>d<#A2E38D>a<#9FE38A>n<#9DE287>t<#9AE183> <#98E080>H<#95E07D>a<#93DF7A>n<#90DE77>d<#85D46C> <#7ACA61>˚<#6FBF55>｡<#65B54A>̆<#5AAB3F> </bold><bold><#4FA134>🌱</bold>"
+      lore:
+        - "<#F5EFFE>݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ ݁."
+        - ""
+        - "<#F5EFFE>     From barren earth,"
+        - "<#F5EFFE>     the old green rises"
+        - "<#F5EFFE>          once more."
+        - ""
+        - "<#F5EFFE>݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ ݁."
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "unbreakabletoolsvote %player%"
+      - "give %player% diamond_hoe[custom_name='[{\"color\":\"#398C1D\",\"bold\":true,\"text\":\"🌱\"},{\"color\":\"#47972C\",\"bold\":true,\"text\":\" \"},{\"color\":\"#55A23B\",\"bold\":true,\"text\":\"̆\"},{\"color\":\"#62AD49\",\"bold\":true,\"text\":\"｡\"},{\"color\":\"#70B958\",\"bold\":true,\"text\":\"˚\"},{\"color\":\"#7EC467\",\"bold\":true,\"text\":\" \"},{\"color\":\"#8CCF76\",\"bold\":true,\"text\":\"V\"},{\"color\":\"#99DA84\",\"bold\":true,\"text\":\"e\"},{\"color\":\"#A7E593\",\"bold\":true,\"text\":\"r\"},{\"color\":\"#A4E490\",\"bold\":true,\"text\":\"d\"},{\"color\":\"#A2E38D\",\"bold\":true,\"text\":\"a\"},{\"color\":\"#9FE38A\",\"bold\":true,\"text\":\"n\"},{\"color\":\"#9DE287\",\"bold\":true,\"text\":\"t\"},{\"color\":\"#9AE183\",\"bold\":true,\"text\":\" \"},{\"color\":\"#98E080\",\"bold\":true,\"text\":\"H\"},{\"color\":\"#95E07D\",\"bold\":true,\"text\":\"a\"},{\"color\":\"#93DF7A\",\"bold\":true,\"text\":\"n\"},{\"color\":\"#90DE77\",\"bold\":true,\"text\":\"d\"},{\"color\":\"#85D46C\",\"bold\":true,\"text\":\" \"},{\"color\":\"#7ACA61\",\"bold\":true,\"text\":\"˚\"},{\"color\":\"#6FBF55\",\"bold\":true,\"text\":\"｡\"},{\"color\":\"#65B54A\",\"bold\":true,\"text\":\"̆\"},{\"color\":\"#5AAB3F\",\"bold\":true,\"text\":\" \"},{\"color\":\"#4FA134\",\"bold\":true,\"text\":\"🌱\"}]',lore=['[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ ݁.\",\"italic\":false}]','[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"     From barren earth,\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"     the old green rises\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"          once more.\",\"italic\":false}]','[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ ݁.\",\"italic\":false}]'],unbreakable={}] 1"
+
+  heartwoods_bane:
+    type: COMMAND
+    base-weight: 10.0
+    display-item:
+      material: DIAMOND_PICKAXE
+      name: "<#398C1D>⛏<#45962A> <bold><#51A037>̆<#5EAA44>｡<#6AB451>˚<#76BD5F> <#82C76C>H<#8FD179>e<#9BDB86>a<#A7E593>r<#A4E490>t<#A2E38D>w<#9FE38A>o<#9DE287>o<#9AE183>d<#98E080>'<#95E07D>s<#93DF7A> <#90DE77>B<#86D56D>a<#7DCC63>n<#73C359>e</bold><#69BA4F> <#60B045>˚<#56A73B>｡<#4C9E31>̆<#439527> <#398C1D>⛏"
+      lore:
+        - "<#F5EFFE>݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁."
+        - ""
+        - "<#F5EFFE>  The hardest stones yield to"
+        - "<#F5EFFE> the heart of the ancient wood."
+        - ""
+        - "<#F5EFFE>݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁."
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "unbreakabletoolsvote %player%"
+      - "give %player% diamond_pickaxe[custom_name='[{\"color\":\"#398C1D\",\"bold\":false,\"text\":\"⛏\"},{\"color\":\"#45962A\",\"bold\":false,\"text\":\" \"},{\"color\":\"#51A037\",\"bold\":true,\"text\":\"̆\"},{\"color\":\"#5EAA44\",\"bold\":true,\"text\":\"｡\"},{\"color\":\"#6AB451\",\"bold\":true,\"text\":\"˚\"},{\"color\":\"#76BD5F\",\"bold\":true,\"text\":\" \"},{\"color\":\"#82C76C\",\"bold\":true,\"text\":\"H\"},{\"color\":\"#8FD179\",\"bold\":true,\"text\":\"e\"},{\"color\":\"#9BDB86\",\"bold\":true,\"text\":\"a\"},{\"color\":\"#A7E593\",\"bold\":true,\"text\":\"r\"},{\"color\":\"#A4E490\",\"bold\":true,\"text\":\"t\"},{\"color\":\"#A2E38D\",\"bold\":true,\"text\":\"w\"},{\"color\":\"#9FE38A\",\"bold\":true,\"text\":\"o\"},{\"color\":\"#9DE287\",\"bold\":true,\"text\":\"o\"},{\"color\":\"#9AE183\",\"bold\":true,\"text\":\"d\"},{\"color\":\"#98E080\",\"bold\":true,\"text\":\"\\'\"},{\"color\":\"#95E07D\",\"bold\":true,\"text\":\"s\"},{\"color\":\"#93DF7A\",\"bold\":true,\"text\":\" \"},{\"color\":\"#90DE77\",\"bold\":true,\"text\":\"B\"},{\"color\":\"#86D56D\",\"bold\":true,\"text\":\"a\"},{\"color\":\"#7DCC63\",\"bold\":true,\"text\":\"n\"},{\"color\":\"#73C359\",\"bold\":true,\"text\":\"e\"},{\"color\":\"#69BA4F\",\"bold\":false,\"text\":\" \"},{\"color\":\"#60B045\",\"bold\":false,\"text\":\"˚\"},{\"color\":\"#56A73B\",\"bold\":false,\"text\":\"｡\"},{\"color\":\"#4C9E31\",\"bold\":false,\"text\":\"̆\"},{\"color\":\"#439527\",\"bold\":false,\"text\":\" \"},{\"color\":\"#398C1D\",\"bold\":false,\"text\":\"⛏\"}]',lore=['[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁.\",\"italic\":false}]','[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"  The hardest stones yield to\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\" the heart of the ancient wood.\",\"italic\":false}]','[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁.\",\"italic\":false}]'],unbreakable={}] 1"
+
+  the_rootkeeper:
+    type: COMMAND
+    base-weight: 10.0
+    display-item:
+      material: DIAMOND_SHOVEL
+      name: "<#398C1D>🥄<#45962A> <bold><#51A037>̆<#5EAA44>｡<#6AB451>˚<#76BD5F> <#82C76C>T<#8FD179>h<#9BDB86>e<#A7E593> <#A4E490>R<#A2E38D>o<#9FE38A>o<#9DE287>t<#9AE183>k<#98E080>e<#95E07D>e<#93DF7A>p<#90DE77>e<#86D56D>r<#7DCC63> <#73C359>˚<#69BA4F>｡<#60B045>̆<#56A73B> </bold><#4C9E31>🥄"
+      lore:
+        - "<#F5EFFE>݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖"
+        - ""
+        - "<#F5EFFE>   What the earth conceals,"
+        - "<#F5EFFE>      the roots remember."
+        - ""
+        - "<#F5EFFE>݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖"
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "unbreakabletoolsvote %player%"
+      - "give %player% diamond_shovel[custom_name='[{\"color\":\"#398C1D\",\"bold\":false,\"text\":\"🥄\"},{\"color\":\"#45962A\",\"bold\":false,\"text\":\" \"},{\"color\":\"#51A037\",\"bold\":true,\"text\":\"̆\"},{\"color\":\"#5EAA44\",\"bold\":true,\"text\":\"｡\"},{\"color\":\"#6AB451\",\"bold\":true,\"text\":\"˚\"},{\"color\":\"#76BD5F\",\"bold\":true,\"text\":\" \"},{\"color\":\"#82C76C\",\"bold\":true,\"text\":\"T\"},{\"color\":\"#8FD179\",\"bold\":true,\"text\":\"h\"},{\"color\":\"#9BDB86\",\"bold\":true,\"text\":\"e\"},{\"color\":\"#A7E593\",\"bold\":true,\"text\":\" \"},{\"color\":\"#A4E490\",\"bold\":true,\"text\":\"R\"},{\"color\":\"#A2E38D\",\"bold\":true,\"text\":\"o\"},{\"color\":\"#9FE38A\",\"bold\":true,\"text\":\"o\"},{\"color\":\"#9DE287\",\"bold\":true,\"text\":\"t\"},{\"color\":\"#9AE183\",\"bold\":true,\"text\":\"k\"},{\"color\":\"#98E080\",\"bold\":true,\"text\":\"e\"},{\"color\":\"#95E07D\",\"bold\":true,\"text\":\"e\"},{\"color\":\"#93DF7A\",\"bold\":true,\"text\":\"p\"},{\"color\":\"#90DE77\",\"bold\":true,\"text\":\"e\"},{\"color\":\"#86D56D\",\"bold\":true,\"text\":\"r\"},{\"color\":\"#7DCC63\",\"bold\":true,\"text\":\" \"},{\"color\":\"#73C359\",\"bold\":true,\"text\":\"˚\"},{\"color\":\"#69BA4F\",\"bold\":true,\"text\":\"｡\"},{\"color\":\"#60B045\",\"bold\":true,\"text\":\"̆\"},{\"color\":\"#56A73B\",\"bold\":true,\"text\":\" \"},{\"color\":\"#4C9E31\",\"bold\":false,\"text\":\"🥄\"}]',lore=['[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖\",\"italic\":false}]','[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"   What the earth conceals,\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"      the roots remember.\",\"italic\":false}]','[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖\",\"italic\":false}]'],unbreakable={}] 1"
+
+  eldergroves_thorn:
+    type: COMMAND
+    base-weight: 10.0
+    display-item:
+      material: DIAMOND_SWORD
+      name: "<#398C1D>⚔<bold><#449529> <#4F9E35>̆<#5AA740>｡<#65B04C>˚<#70B958> <#7BC164>E<#86CA70>l<#91D37B>d<#9CDC87>e<#A7E593>r<#A4E490>g<#A2E38D>r<#9FE38A>o<#9DE287>v<#9AE183>e<#98E080>'<#95E07D>s<#93DF7A> <#90DE77>T<#87D66E>h<#7FCE65>o<#76C55C>r<#6DBD53>n<#65B54A> <#5CAD41>˚<#53A538>｡<#4A9C2F>̆<#429426> </bold><#398C1D>⚔"
+      lore:
+        - "<#F5EFFE>݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖"
+        - ""
+        - "<#F5EFFE>       Where the grove cannot"
+        - "<#F5EFFE>        reach, the Thorn shall."
+        - ""
+        - "<#F5EFFE>݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖"
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "unbreakabletoolsvote %player%"
+      - "give %player% diamond_sword[custom_name='[{\"color\":\"#398C1D\",\"bold\":false,\"text\":\"⚔\"},{\"color\":\"#449529\",\"bold\":true,\"text\":\" \"},{\"color\":\"#4F9E35\",\"bold\":true,\"text\":\"̆\"},{\"color\":\"#5AA740\",\"bold\":true,\"text\":\"｡\"},{\"color\":\"#65B04C\",\"bold\":true,\"text\":\"˚\"},{\"color\":\"#70B958\",\"bold\":true,\"text\":\" \"},{\"color\":\"#7BC164\",\"bold\":true,\"text\":\"E\"},{\"color\":\"#86CA70\",\"bold\":true,\"text\":\"l\"},{\"color\":\"#91D37B\",\"bold\":true,\"text\":\"d\"},{\"color\":\"#9CDC87\",\"bold\":true,\"text\":\"e\"},{\"color\":\"#A7E593\",\"bold\":true,\"text\":\"r\"},{\"color\":\"#A4E490\",\"bold\":true,\"text\":\"g\"},{\"color\":\"#A2E38D\",\"bold\":true,\"text\":\"r\"},{\"color\":\"#9FE38A\",\"bold\":true,\"text\":\"o\"},{\"color\":\"#9DE287\",\"bold\":true,\"text\":\"v\"},{\"color\":\"#9AE183\",\"bold\":true,\"text\":\"e\"},{\"color\":\"#98E080\",\"bold\":true,\"text\":\"\\'\"},{\"color\":\"#95E07D\",\"bold\":true,\"text\":\"s\"},{\"color\":\"#93DF7A\",\"bold\":true,\"text\":\" \"},{\"color\":\"#90DE77\",\"bold\":true,\"text\":\"T\"},{\"color\":\"#87D66E\",\"bold\":true,\"text\":\"h\"},{\"color\":\"#7FCE65\",\"bold\":true,\"text\":\"o\"},{\"color\":\"#76C55C\",\"bold\":true,\"text\":\"r\"},{\"color\":\"#6DBD53\",\"bold\":true,\"text\":\"n\"},{\"color\":\"#65B54A\",\"bold\":true,\"text\":\" \"},{\"color\":\"#5CAD41\",\"bold\":true,\"text\":\"˚\"},{\"color\":\"#53A538\",\"bold\":true,\"text\":\"｡\"},{\"color\":\"#4A9C2F\",\"bold\":true,\"text\":\"̆\"},{\"color\":\"#429426\",\"bold\":true,\"text\":\" \"},{\"color\":\"#398C1D\",\"bold\":false,\"text\":\"⚔\"}]',lore=['[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖\",\"italic\":false}]','[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"       Where the grove cannot\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"        reach, the Thorn shall.\",\"italic\":false}]','[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖\",\"italic\":false}]'],unbreakable={}] 1"
+
+  the_willows_song:
+    type: COMMAND
+    base-weight: 10.0
+    display-item:
+      material: FISHING_ROD
+      name: "<#398C1D>🐠<#449529> <bold><#4F9E35>̆<#5AA740>｡<#65B04C>˚<#70B958> <#7BC164>T<#86CA70>h<#91D37B>e<#9CDC87> <#A7E593>W<#A5E490>i<#A2E48D>l<#A0E38B>l<#9EE288>o<#9CE285>w<#99E182>'<#97E07F>s<#95DF7D> <#92DF7A>S<#90DE77>o<#87D66E>n<#7FCE65>g<#76C55C> <#6DBD53>˚<#65B54A>｡<#5CAD41>̆<#53A538> </bold><#4A9C2F>🐠"
+      lore:
+        - "<#F5EFFE>݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ .݁˖"
+        - ""
+        - "<#F5EFFE>  Cast beneath the branches,"
+        - "<#F5EFFE>   and the river may answer."
+        - ""
+        - "<#F5EFFE>݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ .݁˖"
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "unbreakabletoolsvote %player%"
+      - "give %player% fishing_rod[custom_name='[{\"color\":\"#398C1D\",\"bold\":false,\"text\":\"🐠\"},{\"color\":\"#449529\",\"bold\":false,\"text\":\" \"},{\"color\":\"#4F9E35\",\"bold\":true,\"text\":\"̆\"},{\"color\":\"#5AA740\",\"bold\":true,\"text\":\"｡\"},{\"color\":\"#65B04C\",\"bold\":true,\"text\":\"˚\"},{\"color\":\"#70B958\",\"bold\":true,\"text\":\" \"},{\"color\":\"#7BC164\",\"bold\":true,\"text\":\"T\"},{\"color\":\"#86CA70\",\"bold\":true,\"text\":\"h\"},{\"color\":\"#91D37B\",\"bold\":true,\"text\":\"e\"},{\"color\":\"#9CDC87\",\"bold\":true,\"text\":\" \"},{\"color\":\"#A7E593\",\"bold\":true,\"text\":\"W\"},{\"color\":\"#A5E490\",\"bold\":true,\"text\":\"i\"},{\"color\":\"#A2E48D\",\"bold\":true,\"text\":\"l\"},{\"color\":\"#A0E38B\",\"bold\":true,\"text\":\"l\"},{\"color\":\"#9EE288\",\"bold\":true,\"text\":\"o\"},{\"color\":\"#9CE285\",\"bold\":true,\"text\":\"w\"},{\"color\":\"#99E182\",\"bold\":true,\"text\":\"\\'\"},{\"color\":\"#97E07F\",\"bold\":true,\"text\":\"s\"},{\"color\":\"#95DF7D\",\"bold\":true,\"text\":\" \"},{\"color\":\"#92DF7A\",\"bold\":true,\"text\":\"S\"},{\"color\":\"#90DE77\",\"bold\":true,\"text\":\"o\"},{\"color\":\"#87D66E\",\"bold\":true,\"text\":\"n\"},{\"color\":\"#7FCE65\",\"bold\":true,\"text\":\"g\"},{\"color\":\"#76C55C\",\"bold\":true,\"text\":\" \"},{\"color\":\"#6DBD53\",\"bold\":true,\"text\":\"˚\"},{\"color\":\"#65B54A\",\"bold\":true,\"text\":\"｡\"},{\"color\":\"#5CAD41\",\"bold\":true,\"text\":\"̆\"},{\"color\":\"#53A538\",\"bold\":true,\"text\":\" \"},{\"color\":\"#4A9C2F\",\"bold\":false,\"text\":\"🐠\"}]',lore=['[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ .݁˖\",\"italic\":false}]','[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"  Cast beneath the branches,\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"   and the river may answer.\",\"italic\":false}]','[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ .݁˖\",\"italic\":false}]'],unbreakable={}] 1"
+
+  groves_whisper:
+    type: COMMAND
+    base-weight: 35.0
+    display-item:
+      material: BOW
+      name: "<#398C1D>🏹<#45962A> <bold><#51A037>̆<#5EAA44>｡<#6AB451>˚<#76BD5F> <#82C76C>G<#8FD179>r<#9BDB86>o<#A7E593>v<#A5E490>e<#A2E48D>'<#A0E38B>s<#9EE288> <#9CE285>W<#99E182>h<#97E07F>i<#95DF7D>s<#92DF7A>p<#90DE77>e<#86D56D>r<#7DCC63> <#73C359>˚<#69BA4F>｡<#60B045>̆</bold><#56A73B> <#4C9E31>🏹"
+      lore:
+        - "<#F5EFFE>݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ ."
+        - ""
+        - "<#F5EFFE> Its arrows fly as silently as"
+        - "<#F5EFFE>      leaves upon the wind."
+        - ""
+        - "<#F5EFFE>݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ ."
+        - ""
+        - "<white>Chance: %chance%%"
+    commands:
+      - "unbreakabletools %player%"
+      - "give %player% bow[custom_name='[{\"color\":\"#398C1D\",\"bold\":false,\"text\":\"🏹\"},{\"color\":\"#45962A\",\"bold\":false,\"text\":\" \"},{\"color\":\"#51A037\",\"bold\":true,\"text\":\"̆\"},{\"color\":\"#5EAA44\",\"bold\":true,\"text\":\"｡\"},{\"color\":\"#6AB451\",\"bold\":true,\"text\":\"˚\"},{\"color\":\"#76BD5F\",\"bold\":true,\"text\":\" \"},{\"color\":\"#82C76C\",\"bold\":true,\"text\":\"G\"},{\"color\":\"#8FD179\",\"bold\":true,\"text\":\"r\"},{\"color\":\"#9BDB86\",\"bold\":true,\"text\":\"o\"},{\"color\":\"#A7E593\",\"bold\":true,\"text\":\"v\"},{\"color\":\"#A5E490\",\"bold\":true,\"text\":\"e\"},{\"color\":\"#A2E48D\",\"bold\":true,\"text\":\"\\'\"},{\"color\":\"#A0E38B\",\"bold\":true,\"text\":\"s\"},{\"color\":\"#9EE288\",\"bold\":true,\"text\":\" \"},{\"color\":\"#9CE285\",\"bold\":true,\"text\":\"W\"},{\"color\":\"#99E182\",\"bold\":true,\"text\":\"h\"},{\"color\":\"#97E07F\",\"bold\":true,\"text\":\"i\"},{\"color\":\"#95DF7D\",\"bold\":true,\"text\":\"s\"},{\"color\":\"#92DF7A\",\"bold\":true,\"text\":\"p\"},{\"color\":\"#90DE77\",\"bold\":true,\"text\":\"e\"},{\"color\":\"#86D56D\",\"bold\":true,\"text\":\"r\"},{\"color\":\"#7DCC63\",\"bold\":true,\"text\":\" \"},{\"color\":\"#73C359\",\"bold\":true,\"text\":\"˚\"},{\"color\":\"#69BA4F\",\"bold\":true,\"text\":\"｡\"},{\"color\":\"#60B045\",\"bold\":true,\"text\":\"̆\"},{\"color\":\"#56A73B\",\"bold\":false,\"text\":\" \"},{\"color\":\"#4C9E31\",\"bold\":false,\"text\":\"🏹\"}]',lore=['[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ .\",\"italic\":false}]','[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\" Its arrows fly as silently as\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"      leaves upon the wind.\",\"italic\":false}]','[{\"text\":\"\",\"italic\":false}]','[{\"color\":\"#F5EFFE\",\"text\":\"݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ . ݁. ݁˖ . ݁. ݁˖ . ݁˖ .\",\"italic\":false}]'],unbreakable={}] 1"

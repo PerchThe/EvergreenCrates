@@ -1,0 +1,28 @@
+# Command & Admin Messages
+no-permission: "%prefix%&cYou do not have permission to execute this command."
+player-only: "%prefix%&cThis command can only be executed by an in-game player."
+crate-not-found: "%prefix%&cCould not find a crate named &e%crate%&c."
+player-offline: "%prefix%&cThe target player &e%player% &cis currently offline."
+plugin-reloaded: "%prefix%&aAll crates and configurations have been successfully reloaded."
+
+# Key Management Messages
+key-given-sender: "%prefix%&aGave &f%amount%x &a%crate% key(s) to &f%player%&a."
+key-received-target: "%prefix%&aYou received &f%amount%x &a%crate% key(s)!"
+
+# Editor Messages
+editor-saved: "%prefix%&aSuccessfully saved rewards for &f%crate%&a."
+editor-failed: "%prefix%&cFailed to save crate rewards for &f%crate%&c. Check console."
+
+# Interaction & Unboxing Messages
+crate-opened: "%prefix%&aYou opened &f%crate% &aand claimed your reward!"
+key-required: "%prefix%&cYou need an %crate% &ckey to open this crate! Left-click to view rewards."
+
+# Command Help Lines
+help:
+  - "&8&m----------------------------------------"
+  - "&#55efc4&lEvergreenCrates &7Admin Commands:"
+  - " &e/crates editrewards <crate> &7- Modify rewards in GUI"
+  - " &e/crates givekey <player> <crate> [amount] &7- Give keys"
+  - " &e/crates preview <crate> &7- Preview rewards and chances"
+  - " &e/crates reload &7- Reload crate configs & messages"
+  - "&8&m----------------------------------------"
