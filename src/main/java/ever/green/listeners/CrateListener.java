@@ -69,9 +69,8 @@ public class CrateListener implements Listener {
 
                 if (event.getAction() == Action.RIGHT_CLICK_BLOCK) {
                     ItemStack hand = player.getInventory().getItemInMainHand();
-                    String heldKeyCrateId = crateManager.resolveKeyCrateId(hand);
 
-                    if (heldKeyCrateId != null && heldKeyCrateId.equalsIgnoreCase(crateId)) {
+                    if (crateManager.isValidKeyForCrate(hand, crateId)) {
                         processCrateOpening(player, hand, crateId, config, clickedBlock.getLocation());
                     } else {
                         player.sendMessage(ColorUtil.parse("&cYou need a valid key to open this crate! Left-click to preview.").decoration(TextDecoration.ITALIC, false));

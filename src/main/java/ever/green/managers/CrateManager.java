@@ -370,7 +370,7 @@ public class CrateManager {
             }
         }
 
-        if (meta.hasDisplayName() && meta.hasLore() && !meta.lore().isEmpty()) {
+        if (meta.hasDisplayName() && meta.hasLore() && meta.lore() != null && !meta.lore().isEmpty()) {
             String plainName = PlainTextComponentSerializer.plainText().serialize(meta.displayName()).toLowerCase();
             String plainLore = PlainTextComponentSerializer.plainText().serialize(meta.lore().get(0)).toLowerCase();
 
@@ -378,8 +378,12 @@ public class CrateManager {
                 List<String> legacyNames = entry.getValue().getStringList("key.legacy-names");
                 List<String> legacyLores = entry.getValue().getStringList("key.legacy-lores");
 
-                boolean nameMatch = legacyNames != null && legacyNames.stream().anyMatch(name -> plainName.contains(name.toLowerCase()));
-                boolean loreMatch = legacyLores != null && legacyLores.stream().anyMatch(lore -> plainLore.contains(lore.toLowerCase()));
+                boolean nameMatch = legacyNames != null && legacyNames.stream()
+                        .map(name -> PlainTextComponentSerializer.plainText().serialize(ColorUtil.parse(name)).toLowerCase())
+                        .anyMatch(plainName::contains);
+                boolean loreMatch = legacyLores != null && legacyLores.stream()
+                        .map(lore -> PlainTextComponentSerializer.plainText().serialize(ColorUtil.parse(lore)).toLowerCase())
+                        .anyMatch(plainLore::contains);
 
                 if (nameMatch && loreMatch) {
                     return entry.getKey();
@@ -387,6 +391,70 @@ public class CrateManager {
             }
         }
         return null;
+    }
+
+    public boolean isValidKeyForCrate(ItemStack item, String crateId) {
+        if (item == null || !item.hasItemMeta() || crateId == null) return false;
+
+        FileConfiguration targetConfig = getCrate(crateId);
+        if (targetConfig == null) return false;
+
+        Set<String> allowedCrateIds = new HashSet<>();
+        allowedCrateIds.add(crateId.toLowerCase());
+        for (String accepted : targetConfig.getStringList("key.accepted-keys")) {
+            if (accepted != null && !accepted.isBlank()) {
+                allowedCrateIds.add(accepted.trim().toLowerCase());
+            }
+        }
+
+        ItemMeta meta = item.getItemMeta();
+        PersistentDataContainer pdc = meta.getPersistentDataContainer();
+
+        // 1. EvergreenCrates PDC key tag
+        if (pdc.has(KEY_TAG, PersistentDataType.STRING)) {
+            String keyCrateId = pdc.get(KEY_TAG, PersistentDataType.STRING);
+            return keyCrateId != null && allowedCrateIds.contains(keyCrateId.toLowerCase());
+        }
+
+        // 2. ExcellentCrates legacy PDC key tag
+        if (pdc.has(EXCELLENT_KEY_PDC, PersistentDataType.STRING)) {
+            String legacyId = pdc.get(EXCELLENT_KEY_PDC, PersistentDataType.STRING);
+            if (legacyId != null) {
+                for (String allowedId : allowedCrateIds) {
+                    FileConfiguration cfg = crates.get(allowedId);
+                    if (cfg != null && cfg.getStringList("key.legacy-ids").contains(legacyId)) {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        // 3. Legacy display name + lore fallback
+        if (meta.hasDisplayName() && meta.hasLore() && meta.lore() != null && !meta.lore().isEmpty()) {
+            String plainName = PlainTextComponentSerializer.plainText().serialize(meta.displayName()).toLowerCase();
+            String plainLore = PlainTextComponentSerializer.plainText().serialize(meta.lore().get(0)).toLowerCase();
+
+            for (String allowedId : allowedCrateIds) {
+                FileConfiguration cfg = crates.get(allowedId);
+                if (cfg == null) continue;
+
+                List<String> legacyNames = cfg.getStringList("key.legacy-names");
+                List<String> legacyLores = cfg.getStringList("key.legacy-lores");
+
+                boolean nameMatch = legacyNames.stream()
+                        .map(name -> PlainTextComponentSerializer.plainText().serialize(ColorUtil.parse(name)).toLowerCase())
+                        .anyMatch(plainName::contains);
+                boolean loreMatch = legacyLores.stream()
+                        .map(lore -> PlainTextComponentSerializer.plainText().serialize(ColorUtil.parse(lore)).toLowerCase())
+                        .anyMatch(plainLore::contains);
+
+                if (nameMatch && loreMatch) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     public String getCrateId(FileConfiguration targetConfig) {
