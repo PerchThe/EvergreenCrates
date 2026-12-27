@@ -39,6 +39,7 @@ public class CrateManager {
     private final Map<String, FileConfiguration> crates = new HashMap<>();
     private final Map<String, File> crateFiles = new HashMap<>();
     private final Map<String, String> blockToCrateMap = new HashMap<>();
+    private final Map<String, String> voucherPermCache = new HashMap<>();
 
     public final NamespacedKey KEY_TAG;
     public final NamespacedKey EXCELLENT_KEY_PDC;
@@ -65,6 +66,7 @@ public class CrateManager {
         crates.clear();
         crateFiles.clear();
         blockToCrateMap.clear();
+        voucherPermCache.clear();
 
         File folder = new File(plugin.getDataFolder(), "crates");
         if (!folder.exists()) folder.mkdirs();
@@ -244,12 +246,39 @@ public class CrateManager {
         List<Component> lore = meta.hasLore() && meta.lore() != null
                 ? new ArrayList<>(meta.lore())
                 : new ArrayList<>();
-        boolean owned = player.hasPermission(perm);
+        boolean owned = playerOwnsTag(player, perm);
         lore.add(Component.empty());
         lore.add(ColorUtil.parse(owned ? "&#48ab76✔ Owned" : "&c✘ Not Owned")
                 .decoration(TextDecoration.ITALIC, false));
         meta.lore(lore);
         item.setItemMeta(meta);
+    }
+
+    private boolean playerOwnsTag(Player player, String perm) {
+        if (!player.isOp() && !player.hasPermission("*")) {
+            return player.hasPermission(perm);
+        }
+        // For OP / wildcard staff, check explicit LuckPerms node so unowned tags show as Not Owned
+        if (Bukkit.getPluginManager().getPlugin("LuckPerms") != null) {
+            try {
+                Class<?> providerClass = Class.forName("net.luckperms.api.LuckPermsProvider");
+                Object lp = providerClass.getMethod("get").invoke(null);
+                Object userManager = lp.getClass().getMethod("getUserManager").invoke(lp);
+                Object user = userManager.getClass().getMethod("getUser", UUID.class).invoke(userManager, player.getUniqueId());
+                if (user != null) {
+                    Collection<?> nodes = (Collection<?>) user.getClass().getMethod("getNodes").invoke(user);
+                    for (Object node : nodes) {
+                        Boolean value = (Boolean) node.getClass().getMethod("getValue").invoke(node);
+                        String key = (String) node.getClass().getMethod("getKey").invoke(node);
+                        if (Boolean.TRUE.equals(value) && key != null && key.equalsIgnoreCase(perm)) {
+                            return true;
+                        }
+                    }
+                    return false;
+                }
+            } catch (Throwable ignored) {}
+        }
+        return false;
     }
 
     private String resolveTagPermission(ConfigurationSection rewardSec) {
@@ -258,7 +287,7 @@ public class CrateManager {
         if (commands.isEmpty()) return null;
 
         Pattern lpPerm = Pattern.compile("(?i)permission\\s+set\\s+([A-Za-z0-9_.-]+)");
-        Pattern voucherGive = Pattern.compile("(?i)voucher\\s+give\\s+([A-Za-z0-9_.-]+)");
+        Pattern voucherGive = Pattern.compile("(?i)(?:crazy|perch)?vouchers?\\s+give\\s+([A-Za-z0-9_.-]+)");
 
         for (String cmd : commands) {
             Matcher mPerm = lpPerm.matcher(cmd);
@@ -276,24 +305,50 @@ public class CrateManager {
     }
 
     private String lookupVoucherPermission(String voucherName, Pattern lpPerm) {
+        if (voucherName == null || voucherName.isEmpty()) return null;
+        String cacheKey = voucherName.toLowerCase(Locale.ENGLISH);
+        if (voucherPermCache.containsKey(cacheKey)) {
+            String cached = voucherPermCache.get(cacheKey);
+            return cached.isEmpty() ? null : cached;
+        }
+
         File pluginsDir = plugin.getDataFolder().getParentFile();
         if (pluginsDir == null) return null;
-        File vouchersDir = new File(pluginsDir, "PerchVouchers/vouchers");
-        if (!vouchersDir.isDirectory()) return null;
 
-        File exact = new File(vouchersDir, voucherName + ".yml");
-        File target = exact.exists() ? exact : null;
-        if (target == null) {
-            File[] files = vouchersDir.listFiles((d, n) -> n.equalsIgnoreCase(voucherName + ".yml"));
-            if (files != null && files.length > 0) target = files[0];
-        }
-        if (target == null) return null;
+        String[] candidateDirs = {"CrazyVouchers/vouchers", "PerchVouchers/vouchers"};
+        for (String relDir : candidateDirs) {
+            File vouchersDir = new File(pluginsDir, relDir);
+            if (!vouchersDir.isDirectory()) continue;
 
-        YamlConfiguration cfg = YamlConfiguration.loadConfiguration(target);
-        for (String line : cfg.getStringList("commands")) {
-            Matcher m = lpPerm.matcher(line);
-            if (m.find()) return m.group(1);
+            File exact = new File(vouchersDir, voucherName + ".yml");
+            File target = exact.exists() ? exact : null;
+            if (target == null) {
+                File[] files = vouchersDir.listFiles((d, n) -> n.equalsIgnoreCase(voucherName + ".yml"));
+                if (files != null && files.length > 0) target = files[0];
+            }
+            if (target == null) continue;
+
+            YamlConfiguration cfg = YamlConfiguration.loadConfiguration(target);
+            List<String> cmds = new ArrayList<>();
+            cmds.addAll(cfg.getStringList("voucher.commands"));
+            cmds.addAll(cfg.getStringList("commands"));
+            for (String line : cmds) {
+                Matcher m = lpPerm.matcher(line);
+                if (m.find()) {
+                    String perm = m.group(1);
+                    voucherPermCache.put(cacheKey, perm);
+                    return perm;
+                }
+            }
+            List<String> blacklistPerms = cfg.getStringList("voucher.options.permission.blacklist-permission.permissions");
+            if (!blacklistPerms.isEmpty() && blacklistPerms.get(0) != null && !blacklistPerms.get(0).isBlank()) {
+                String perm = blacklistPerms.get(0).trim();
+                voucherPermCache.put(cacheKey, perm);
+                return perm;
+            }
         }
+
+        voucherPermCache.put(cacheKey, "");
         return null;
     }
 
