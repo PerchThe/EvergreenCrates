@@ -222,14 +222,79 @@ public class CrateManager {
         for (String key : rewardsSec.getKeys(false)) {
             if (currentSlot >= slots - 9) break;
 
-            ItemStack display = buildDisplayItem(rewardsSec.getConfigurationSection(key));
+            ConfigurationSection rewardSec = rewardsSec.getConfigurationSection(key);
+            ItemStack display = buildDisplayItem(rewardSec);
             double chance = totalWeight > 0 ? (weights.get(key) / totalWeight) * 100.0 : 0.0;
             formatItemChance(display, chance);
+            appendTagOwnershipLore(display, rewardSec, player);
 
             inv.setItem(currentSlot++, display);
         }
 
         return inv;
+    }
+
+    private void appendTagOwnershipLore(ItemStack item, ConfigurationSection rewardSec, Player player) {
+        if (item == null || rewardSec == null || player == null) return;
+        String perm = resolveTagPermission(rewardSec);
+        if (perm == null || perm.isEmpty()) return;
+
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) return;
+        List<Component> lore = meta.hasLore() && meta.lore() != null
+                ? new ArrayList<>(meta.lore())
+                : new ArrayList<>();
+        boolean owned = player.hasPermission(perm);
+        lore.add(Component.empty());
+        lore.add(ColorUtil.parse(owned ? "&#48ab76✔ Owned" : "&c✘ Not Owned")
+                .decoration(TextDecoration.ITALIC, false));
+        meta.lore(lore);
+        item.setItemMeta(meta);
+    }
+
+    private String resolveTagPermission(ConfigurationSection rewardSec) {
+        List<String> commands = rewardSec.getStringList("commands");
+        if (commands.isEmpty()) commands = rewardSec.getStringList("Commands");
+        if (commands.isEmpty()) return null;
+
+        Pattern lpPerm = Pattern.compile("(?i)permission\\s+set\\s+([A-Za-z0-9_.-]+)");
+        Pattern voucherGive = Pattern.compile("(?i)voucher\\s+give\\s+([A-Za-z0-9_.-]+)");
+
+        for (String cmd : commands) {
+            Matcher mPerm = lpPerm.matcher(cmd);
+            if (mPerm.find()) {
+                return mPerm.group(1);
+            }
+            Matcher mVoucher = voucherGive.matcher(cmd);
+            if (mVoucher.find()) {
+                String voucherName = mVoucher.group(1);
+                String fromVoucher = lookupVoucherPermission(voucherName, lpPerm);
+                if (fromVoucher != null) return fromVoucher;
+            }
+        }
+        return null;
+    }
+
+    private String lookupVoucherPermission(String voucherName, Pattern lpPerm) {
+        File pluginsDir = plugin.getDataFolder().getParentFile();
+        if (pluginsDir == null) return null;
+        File vouchersDir = new File(pluginsDir, "PerchVouchers/vouchers");
+        if (!vouchersDir.isDirectory()) return null;
+
+        File exact = new File(vouchersDir, voucherName + ".yml");
+        File target = exact.exists() ? exact : null;
+        if (target == null) {
+            File[] files = vouchersDir.listFiles((d, n) -> n.equalsIgnoreCase(voucherName + ".yml"));
+            if (files != null && files.length > 0) target = files[0];
+        }
+        if (target == null) return null;
+
+        YamlConfiguration cfg = YamlConfiguration.loadConfiguration(target);
+        for (String line : cfg.getStringList("commands")) {
+            Matcher m = lpPerm.matcher(line);
+            if (m.find()) return m.group(1);
+        }
+        return null;
     }
 
     private void formatItemChance(ItemStack item, double chance) {
