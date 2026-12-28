@@ -10,6 +10,8 @@ import java.util.regex.Pattern;
 public class ColorUtil {
 
     private static final Pattern HEX_PATTERN = Pattern.compile("&#([A-Fa-f0-9]{6})");
+    private static final Pattern LEGACY_CODE_PATTERN = Pattern.compile("&([0-9a-fA-Fk-oK-OrR])");
+    private static final String RESET_DECORATIONS = "<!bold><!italic><!underlined><!strikethrough><!obfuscated>";
 
     public static Component parse(@NotNull String text) {
         if (text.isEmpty()) return Component.empty();
@@ -21,33 +23,43 @@ public class ColorUtil {
         Matcher matcher = HEX_PATTERN.matcher(text);
         StringBuilder buffer = new StringBuilder();
         while (matcher.find()) {
-            matcher.appendReplacement(buffer, "<#" + matcher.group(1) + ">");
+            matcher.appendReplacement(buffer, RESET_DECORATIONS + "<#" + matcher.group(1) + ">");
         }
         matcher.appendTail(buffer);
         text = buffer.toString();
 
-        return text
-                .replace("&0", "<black>")
-                .replace("&1", "<dark_blue>")
-                .replace("&2", "<dark_green>")
-                .replace("&3", "<dark_aqua>")
-                .replace("&4", "<dark_red>")
-                .replace("&5", "<dark_purple>")
-                .replace("&6", "<gold>")
-                .replace("&7", "<gray>")
-                .replace("&8", "<dark_gray>")
-                .replace("&9", "<blue>")
-                .replace("&a", "<green>")
-                .replace("&b", "<aqua>")
-                .replace("&c", "<red>")
-                .replace("&d", "<light_purple>")
-                .replace("&e", "<yellow>")
-                .replace("&f", "<white>")
-                .replace("&k", "<obfuscated>")
-                .replace("&l", "<bold>")
-                .replace("&m", "<strikethrough>")
-                .replace("&n", "<underlined>")
-                .replace("&o", "<italic>")
-                .replace("&r", "<reset>");
+        Matcher legacyMatcher = LEGACY_CODE_PATTERN.matcher(text);
+        StringBuilder legacyBuffer = new StringBuilder();
+        while (legacyMatcher.find()) {
+            char code = Character.toLowerCase(legacyMatcher.group(1).charAt(0));
+            String replacement = switch (code) {
+                case '0' -> RESET_DECORATIONS + "<black>";
+                case '1' -> RESET_DECORATIONS + "<dark_blue>";
+                case '2' -> RESET_DECORATIONS + "<dark_green>";
+                case '3' -> RESET_DECORATIONS + "<dark_aqua>";
+                case '4' -> RESET_DECORATIONS + "<dark_red>";
+                case '5' -> RESET_DECORATIONS + "<dark_purple>";
+                case '6' -> RESET_DECORATIONS + "<gold>";
+                case '7' -> RESET_DECORATIONS + "<gray>";
+                case '8' -> RESET_DECORATIONS + "<dark_gray>";
+                case '9' -> RESET_DECORATIONS + "<blue>";
+                case 'a' -> RESET_DECORATIONS + "<green>";
+                case 'b' -> RESET_DECORATIONS + "<aqua>";
+                case 'c' -> RESET_DECORATIONS + "<red>";
+                case 'd' -> RESET_DECORATIONS + "<light_purple>";
+                case 'e' -> RESET_DECORATIONS + "<yellow>";
+                case 'f' -> RESET_DECORATIONS + "<white>";
+                case 'k' -> "<obfuscated>";
+                case 'l' -> "<bold>";
+                case 'm' -> "<strikethrough>";
+                case 'n' -> "<underlined>";
+                case 'o' -> "<italic>";
+                case 'r' -> "<reset>";
+                default -> legacyMatcher.group(0);
+            };
+            legacyMatcher.appendReplacement(legacyBuffer, Matcher.quoteReplacement(replacement));
+        }
+        legacyMatcher.appendTail(legacyBuffer);
+        return legacyBuffer.toString();
     }
 }

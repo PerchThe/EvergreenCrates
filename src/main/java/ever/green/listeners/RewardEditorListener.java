@@ -9,6 +9,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.inventory.Inventory;
 
 import java.io.IOException;
@@ -31,13 +32,31 @@ public class RewardEditorListener implements Listener {
             return;
         }
 
-        // Secure Check 2: Block glass clicks in the Editor GUI via Holder
+        // Secure Check 2: Block glass border clicks in the Editor GUI via Holder
         if (inv.getHolder() instanceof EditorHolder) {
             int rawSlot = event.getRawSlot();
             int totalSlots = inv.getSize();
 
-            if (rawSlot < 9 || (rawSlot >= totalSlots - 9 && rawSlot < totalSlots)) {
+            if (rawSlot >= 0 && (rawSlot < 9 || (rawSlot >= totalSlots - 9 && rawSlot < totalSlots))) {
                 event.setCancelled(true);
+            }
+        }
+    }
+
+    @EventHandler
+    public void onInventoryDrag(InventoryDragEvent event) {
+        Inventory inv = event.getInventory();
+        if (inv.getHolder() instanceof PreviewHolder) {
+            event.setCancelled(true);
+            return;
+        }
+        if (inv.getHolder() instanceof EditorHolder) {
+            int totalSlots = inv.getSize();
+            for (int rawSlot : event.getRawSlots()) {
+                if (rawSlot >= 0 && (rawSlot < 9 || (rawSlot >= totalSlots - 9 && rawSlot < totalSlots))) {
+                    event.setCancelled(true);
+                    return;
+                }
             }
         }
     }
@@ -47,15 +66,14 @@ public class RewardEditorListener implements Listener {
         Inventory inv = event.getInventory();
 
         // Secure Check: Only trigger save if it's the Editor GUI
-        if (!(inv.getHolder() instanceof EditorHolder)) return;
+        if (!(inv.getHolder() instanceof EditorHolder holder)) return;
 
-        EditorHolder holder = (EditorHolder) inv.getHolder();
         String crateId = holder.getCrateId();
         Player player = (Player) event.getPlayer();
 
         try {
-            plugin.getCrateManager().saveEditorInventory(crateId, inv);
-            player.sendMessage(ColorUtil.parse("<!italic>&aSuccessfully saved rewards for &f" + crateId + "&a."));
+            plugin.getCrateManager().saveEditorInventory(holder, inv);
+            player.sendMessage(ColorUtil.parse("<!italic>&aSuccessfully saved item rewards for &f" + crateId + "&a."));
         } catch (IOException e) {
             player.sendMessage(ColorUtil.parse("<!italic>&cFailed to save rewards for &f" + crateId + "&c."));
             e.printStackTrace();

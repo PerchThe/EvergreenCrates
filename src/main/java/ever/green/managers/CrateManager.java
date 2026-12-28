@@ -29,6 +29,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -43,6 +44,7 @@ public class CrateManager {
 
     public final NamespacedKey KEY_TAG;
     public final NamespacedKey EXCELLENT_KEY_PDC;
+    private final NamespacedKey EDITOR_REWARD_KEY;
 
     public static class PreviewHolder implements InventoryHolder {
         @Override public Inventory getInventory() { return null; }
@@ -50,8 +52,10 @@ public class CrateManager {
 
     public static class EditorHolder implements InventoryHolder {
         private final String crateId;
+        private final Set<String> loadedItemKeys = new LinkedHashSet<>();
         public EditorHolder(String crateId) { this.crateId = crateId; }
         public String getCrateId() { return crateId; }
+        public Set<String> getLoadedItemKeys() { return loadedItemKeys; }
         @Override public Inventory getInventory() { return null; }
     }
 
@@ -59,6 +63,7 @@ public class CrateManager {
         this.plugin = plugin;
         this.KEY_TAG = new NamespacedKey(plugin, "crate_key_id");
         this.EXCELLENT_KEY_PDC = new NamespacedKey("excellentcrates", "crate_key.id");
+        this.EDITOR_REWARD_KEY = new NamespacedKey(plugin, "editor_reward_key");
         loadCrates();
     }
 
@@ -136,7 +141,8 @@ public class CrateManager {
         String crateId = getCrateId(config);
         Component title = ColorUtil.parse("&8Editing: " + crateId).decoration(TextDecoration.ITALIC, false);
 
-        Inventory inv = Bukkit.createInventory(new EditorHolder(crateId), slots, title);
+        EditorHolder holder = new EditorHolder(crateId);
+        Inventory inv = Bukkit.createInventory(holder, slots, title);
 
         ItemStack border = getBorderItem(config);
         for (int i = 0; i < 9; i++) inv.setItem(i, border);
@@ -147,32 +153,81 @@ public class CrateManager {
             int currentSlot = 9;
             for (String key : rewardsSec.getKeys(false)) {
                 if (currentSlot >= slots - 9) break;
+                String type = rewardsSec.getString(key + ".Type", rewardsSec.getString(key + ".type", ""));
                 ItemStack item = rewardsSec.getItemStack(key + ".item");
-                if (item != null) inv.setItem(currentSlot++, item.clone());
+                if (item != null && !"COMMAND".equalsIgnoreCase(type)) {
+                    ItemStack tagged = item.clone();
+                    ItemMeta meta = tagged.getItemMeta();
+                    if (meta != null) {
+                        meta.getPersistentDataContainer().set(EDITOR_REWARD_KEY, PersistentDataType.STRING, key);
+                        tagged.setItemMeta(meta);
+                    }
+                    inv.setItem(currentSlot++, tagged);
+                    holder.getLoadedItemKeys().add(key);
+                }
             }
         }
         return inv;
     }
 
-    public void saveEditorInventory(String crateId, Inventory inv) throws IOException {
+    public void saveEditorInventory(EditorHolder holder, Inventory inv) throws IOException {
+        if (holder == null) return;
+        String crateId = holder.getCrateId();
         File file = crateFiles.get(crateId.toLowerCase());
         FileConfiguration config = crates.get(crateId.toLowerCase());
         if (file == null || config == null) return;
 
-        config.set("rewards", null);
-        config.set("Rewards", null);
+        // Preserve existing root section (Rewards.List vs rewards), COMMAND rewards, custom weights, and #28+ rewards
+        String rootPath = config.contains("Rewards.List") ? "Rewards.List" : "rewards";
+        ConfigurationSection rewardsSec = config.getConfigurationSection(rootPath);
+        if (rewardsSec == null) {
+            rewardsSec = config.createSection(rootPath);
+        }
 
+        boolean usesUpperSchema = "Rewards.List".equals(rootPath);
         int slots = inv.getSize();
-        int rewardIndex = 1;
+        Set<String> keptKeys = new HashSet<>();
+        Set<String> existingKeys = new HashSet<>(rewardsSec.getKeys(false));
+        int nextNewIndex = 1;
 
         for (int i = 9; i < slots - 9; i++) {
             ItemStack item = inv.getItem(i);
             if (item == null || item.getType().isAir()) continue;
 
-            config.set("rewards." + rewardIndex + ".type", "ITEM");
-            config.set("rewards." + rewardIndex + ".base-weight", 10.0);
-            config.set("rewards." + rewardIndex + ".item", item);
-            rewardIndex++;
+            ItemStack cleanItem = item.clone();
+            String existingKey = null;
+            ItemMeta meta = cleanItem.getItemMeta();
+            if (meta != null && meta.getPersistentDataContainer().has(EDITOR_REWARD_KEY, PersistentDataType.STRING)) {
+                existingKey = meta.getPersistentDataContainer().get(EDITOR_REWARD_KEY, PersistentDataType.STRING);
+                meta.getPersistentDataContainer().remove(EDITOR_REWARD_KEY);
+                cleanItem.setItemMeta(meta);
+            }
+
+            if (existingKey != null
+                    && holder.getLoadedItemKeys().contains(existingKey)
+                    && rewardsSec.contains(existingKey)
+                    && !keptKeys.contains(existingKey)) {
+                // Preserve existing weight & metadata, only update stored ItemStack
+                rewardsSec.set(existingKey + ".item", cleanItem);
+                keptKeys.add(existingKey);
+            } else {
+                String newKey;
+                do {
+                    newKey = "item_" + nextNewIndex++;
+                } while (existingKeys.contains(newKey));
+                existingKeys.add(newKey);
+                rewardsSec.set(newKey + (usesUpperSchema ? ".Type" : ".type"), "ITEM");
+                rewardsSec.set(newKey + (usesUpperSchema ? ".Weight" : ".base-weight"), 10.0);
+                rewardsSec.set(newKey + ".item", cleanItem);
+                keptKeys.add(newKey);
+            }
+        }
+
+        // Only delete ITEM rewards that were actually loaded into this editor and removed by the admin
+        for (String loadedKey : holder.getLoadedItemKeys()) {
+            if (!keptKeys.contains(loadedKey)) {
+                rewardsSec.set(loadedKey, null);
+            }
         }
 
         config.save(file);
@@ -258,7 +313,7 @@ public class CrateManager {
         if (!player.isOp() && !player.hasPermission("*")) {
             return player.hasPermission(perm);
         }
-        // For OP / wildcard staff, check explicit LuckPerms node so unowned tags show as Not Owned
+        // For OP / wildcard staff, check explicit or group-inherited LuckPerms node (ignoring *) so unowned tags show as Not Owned
         if (Bukkit.getPluginManager().getPlugin("LuckPerms") != null) {
             try {
                 Class<?> providerClass = Class.forName("net.luckperms.api.LuckPermsProvider");
@@ -266,8 +321,17 @@ public class CrateManager {
                 Object userManager = lp.getClass().getMethod("getUserManager").invoke(lp);
                 Object user = userManager.getClass().getMethod("getUser", UUID.class).invoke(userManager, player.getUniqueId());
                 if (user != null) {
-                    Collection<?> nodes = (Collection<?>) user.getClass().getMethod("getNodes").invoke(user);
+                    Collection<?> nodes;
+                    try {
+                        Class<?> queryOptionsClass = Class.forName("net.luckperms.api.query.QueryOptions");
+                        Object nonContextual = queryOptionsClass.getMethod("nonContextual").invoke(null);
+                        nodes = (Collection<?>) user.getClass().getMethod("resolveInheritedNodes", queryOptionsClass).invoke(user, nonContextual);
+                    } catch (Throwable ignored) {
+                        nodes = (Collection<?>) user.getClass().getMethod("getNodes").invoke(user);
+                    }
                     for (Object node : nodes) {
+                        Boolean expired = (Boolean) node.getClass().getMethod("hasExpired").invoke(node);
+                        if (Boolean.TRUE.equals(expired)) continue;
                         Boolean value = (Boolean) node.getClass().getMethod("getValue").invoke(node);
                         String key = (String) node.getClass().getMethod("getKey").invoke(node);
                         if (Boolean.TRUE.equals(value) && key != null && key.equalsIgnoreCase(perm)) {
@@ -286,22 +350,57 @@ public class CrateManager {
         if (commands.isEmpty()) commands = rewardSec.getStringList("Commands");
         if (commands.isEmpty()) return null;
 
-        Pattern lpPerm = Pattern.compile("(?i)permission\\s+set\\s+([A-Za-z0-9_.-]+)");
-        Pattern voucherGive = Pattern.compile("(?i)(?:crazy|perch)?vouchers?\\s+give\\s+([A-Za-z0-9_.-]+)");
+        Pattern lpPerm = Pattern.compile("(?i)permission\\s+set(?:temp)?\\s+([A-Za-z0-9_.-]+)");
+        // Supports both:
+        //   "crazyvouchers give %player% <voucher> [amount]" / "cv give {player} <voucher>"
+        //   "voucher give <voucher> [amount] %player%"
+        Pattern voucherGive = Pattern.compile("(?i)(?:(?:crazy|perch)?vouchers?|cv)\\s+give\\s+(\\S+)(?:\\s+(\\S+))?");
 
         for (String cmd : commands) {
             Matcher mPerm = lpPerm.matcher(cmd);
             if (mPerm.find()) {
-                return mPerm.group(1);
+                String matched = mPerm.group(1);
+                if (!matched.equalsIgnoreCase("true") && !matched.equalsIgnoreCase("false")) {
+                    return matched;
+                }
             }
             Matcher mVoucher = voucherGive.matcher(cmd);
             if (mVoucher.find()) {
-                String voucherName = mVoucher.group(1);
-                String fromVoucher = lookupVoucherPermission(voucherName, lpPerm);
-                if (fromVoucher != null) return fromVoucher;
+                String arg1 = mVoucher.group(1);
+                String arg2 = mVoucher.group(2);
+                String voucherName;
+                String fallbackName = null;
+                if (isPlayerPlaceholder(arg1)) {
+                    voucherName = arg2;
+                } else {
+                    voucherName = arg1;
+                    if (arg2 != null && !isPlayerPlaceholder(arg2) && !arg2.matches("\\d+")) {
+                        fallbackName = arg2;
+                    }
+                }
+                if (voucherName != null) {
+                    String fromVoucher = lookupVoucherPermission(voucherName, lpPerm);
+                    if (fromVoucher != null) return fromVoucher;
+                }
+                if (fallbackName != null) {
+                    String fromFallback = lookupVoucherPermission(fallbackName, lpPerm);
+                    if (fromFallback != null) return fromFallback;
+                }
             }
         }
         return null;
+    }
+
+    private boolean isPlayerPlaceholder(String token) {
+        if (token == null) return false;
+        String lower = token.toLowerCase(Locale.ENGLISH);
+        return lower.equals("%player%")
+                || lower.equals("%player_name%")
+                || lower.equals("{player}")
+                || lower.equals("{player_name}")
+                || lower.equals("$player")
+                || (lower.startsWith("%") && lower.endsWith("%"))
+                || (lower.startsWith("{") && lower.endsWith("}"));
     }
 
     private String lookupVoucherPermission(String voucherName, Pattern lpPerm) {
@@ -315,7 +414,11 @@ public class CrateManager {
         File pluginsDir = plugin.getDataFolder().getParentFile();
         if (pluginsDir == null) return null;
 
-        String[] candidateDirs = {"CrazyVouchers/vouchers", "PerchVouchers/vouchers"};
+        String[] candidateDirs = {
+                "CrazyVouchers/vouchers",
+                "PerchVouchers/vouchers",
+                "PerchExtras/PerchVouchers/vouchers"
+        };
         for (String relDir : candidateDirs) {
             File vouchersDir = new File(pluginsDir, relDir);
             if (!vouchersDir.isDirectory()) continue;
@@ -336,8 +439,10 @@ public class CrateManager {
                 Matcher m = lpPerm.matcher(line);
                 if (m.find()) {
                     String perm = m.group(1);
-                    voucherPermCache.put(cacheKey, perm);
-                    return perm;
+                    if (!perm.equalsIgnoreCase("true") && !perm.equalsIgnoreCase("false")) {
+                        voucherPermCache.put(cacheKey, perm);
+                        return perm;
+                    }
                 }
             }
             List<String> blacklistPerms = cfg.getStringList("voucher.options.permission.blacklist-permission.permissions");
@@ -385,7 +490,7 @@ public class CrateManager {
         meta.lore(lore);
 
         if (config.getBoolean("key.glow", true)) {
-            meta.addEnchant(Enchantment.DURABILITY, 1, true);
+            meta.addEnchant(Enchantment.UNBREAKING, 1, true);
         }
         if (config.getBoolean("key.hide-flags", true)) {
             meta.addItemFlags(ItemFlag.HIDE_ENCHANTS, ItemFlag.HIDE_ATTRIBUTES);
@@ -447,7 +552,7 @@ public class CrateManager {
         meta.lore(lore);
 
         if (sec.getBoolean("glow", false) || sec.getBoolean("display-item.glow", false) || sec.contains("PreviewData.Data.Value")) {
-            meta.addEnchant(Enchantment.DURABILITY, 1, true);
+            meta.addEnchant(Enchantment.UNBREAKING, 1, true);
             meta.addItemFlags(ItemFlag.HIDE_ENCHANTS, ItemFlag.HIDE_ATTRIBUTES);
         }
 
@@ -458,8 +563,9 @@ public class CrateManager {
     private ItemStack applyBase64Skull(ItemStack head, String base64) {
         try {
             SkullMeta meta = (SkullMeta) head.getItemMeta();
-            String decoded = new String(Base64.getDecoder().decode(base64));
-            Matcher m = Pattern.compile("\"url\":\"([^\"]+)\"").matcher(decoded);
+            if (meta == null) return head;
+            String decoded = new String(Base64.getDecoder().decode(base64), StandardCharsets.UTF_8);
+            Matcher m = Pattern.compile("\"url\"\\s*:\\s*\"([^\"]+)\"").matcher(decoded);
             if (m.find()) {
                 PlayerProfile profile = Bukkit.createPlayerProfile(UUID.randomUUID());
                 PlayerTextures textures = profile.getTextures();
@@ -468,8 +574,18 @@ public class CrateManager {
                 meta.setOwnerProfile(profile);
                 head.setItemMeta(meta);
             }
-        } catch (MalformedURLException ignored) {}
+        } catch (IllegalArgumentException | MalformedURLException ignored) {}
         return head;
+    }
+
+    private boolean matchesLegacyId(FileConfiguration cfg, String legacyId) {
+        if (cfg == null || legacyId == null) return false;
+        for (String configured : cfg.getStringList("key.legacy-ids")) {
+            if (configured != null && configured.equalsIgnoreCase(legacyId)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public String resolveKeyCrateId(ItemStack item) {
@@ -484,32 +600,12 @@ public class CrateManager {
         if (pdc.has(EXCELLENT_KEY_PDC, PersistentDataType.STRING)) {
             String legacyId = pdc.get(EXCELLENT_KEY_PDC, PersistentDataType.STRING);
             for (Map.Entry<String, FileConfiguration> entry : crates.entrySet()) {
-                if (entry.getValue().getStringList("key.legacy-ids").contains(legacyId)) {
+                if (matchesLegacyId(entry.getValue(), legacyId)) {
                     return entry.getKey();
                 }
             }
         }
 
-        if (meta.hasDisplayName() && meta.hasLore() && meta.lore() != null && !meta.lore().isEmpty()) {
-            String plainName = PlainTextComponentSerializer.plainText().serialize(meta.displayName()).toLowerCase();
-            String plainLore = PlainTextComponentSerializer.plainText().serialize(meta.lore().get(0)).toLowerCase();
-
-            for (Map.Entry<String, FileConfiguration> entry : crates.entrySet()) {
-                List<String> legacyNames = entry.getValue().getStringList("key.legacy-names");
-                List<String> legacyLores = entry.getValue().getStringList("key.legacy-lores");
-
-                boolean nameMatch = legacyNames != null && legacyNames.stream()
-                        .map(name -> PlainTextComponentSerializer.plainText().serialize(ColorUtil.parse(name)).toLowerCase())
-                        .anyMatch(plainName::contains);
-                boolean loreMatch = legacyLores != null && legacyLores.stream()
-                        .map(lore -> PlainTextComponentSerializer.plainText().serialize(ColorUtil.parse(lore)).toLowerCase())
-                        .anyMatch(plainLore::contains);
-
-                if (nameMatch && loreMatch) {
-                    return entry.getKey();
-                }
-            }
-        }
         return null;
     }
 
@@ -542,38 +638,14 @@ public class CrateManager {
             if (legacyId != null) {
                 for (String allowedId : allowedCrateIds) {
                     FileConfiguration cfg = crates.get(allowedId);
-                    if (cfg != null && cfg.getStringList("key.legacy-ids").contains(legacyId)) {
+                    if (matchesLegacyId(cfg, legacyId)) {
                         return true;
                     }
                 }
             }
         }
 
-        // 3. Legacy display name + lore fallback
-        if (meta.hasDisplayName() && meta.hasLore() && meta.lore() != null && !meta.lore().isEmpty()) {
-            String plainName = PlainTextComponentSerializer.plainText().serialize(meta.displayName()).toLowerCase();
-            String plainLore = PlainTextComponentSerializer.plainText().serialize(meta.lore().get(0)).toLowerCase();
-
-            for (String allowedId : allowedCrateIds) {
-                FileConfiguration cfg = crates.get(allowedId);
-                if (cfg == null) continue;
-
-                List<String> legacyNames = cfg.getStringList("key.legacy-names");
-                List<String> legacyLores = cfg.getStringList("key.legacy-lores");
-
-                boolean nameMatch = legacyNames.stream()
-                        .map(name -> PlainTextComponentSerializer.plainText().serialize(ColorUtil.parse(name)).toLowerCase())
-                        .anyMatch(plainName::contains);
-                boolean loreMatch = legacyLores.stream()
-                        .map(lore -> PlainTextComponentSerializer.plainText().serialize(ColorUtil.parse(lore)).toLowerCase())
-                        .anyMatch(plainLore::contains);
-
-                if (nameMatch && loreMatch) {
-                    return true;
-                }
-            }
-        }
-
+        // PDC-less name/lore fallback removed to prevent /rename + /lore key forgery and cross-crate key reuse.
         return false;
     }
 

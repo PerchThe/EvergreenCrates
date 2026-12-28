@@ -18,13 +18,15 @@ public final class Crates extends JavaPlugin implements CommandExecutor {
 
     private ConfigManager configManager;
     private CrateManager crateManager;
+    private CrateListener crateListener;
 
     @Override
     public void onEnable() {
         this.configManager = new ConfigManager(this);
         this.crateManager = new CrateManager(this);
+        this.crateListener = new CrateListener(this);
 
-        getServer().getPluginManager().registerEvents(new CrateListener(this), this);
+        getServer().getPluginManager().registerEvents(this.crateListener, this);
         getServer().getPluginManager().registerEvents(new RewardEditorListener(this), this);
 
         if (getCommand("evergreencrates") != null) {
@@ -32,6 +34,13 @@ public final class Crates extends JavaPlugin implements CommandExecutor {
         }
 
         getLogger().info("EvergreenCrates initialized cleanly.");
+    }
+
+    @Override
+    public void onDisable() {
+        if (this.crateListener != null) {
+            this.crateListener.shutdown();
+        }
     }
 
     @Override
@@ -70,7 +79,8 @@ public final class Crates extends JavaPlugin implements CommandExecutor {
         }
 
         if (args.length >= 3 && args[0].equalsIgnoreCase("givekey")) {
-            Player target = Bukkit.getPlayer(args[1]);
+            Player target = Bukkit.getPlayerExact(args[1]);
+            if (target == null) target = Bukkit.getPlayer(args[1]);
             if (target == null) {
                 sender.sendMessage(ColorUtil.parse("&cPlayer offline."));
                 return true;
@@ -80,10 +90,32 @@ public final class Crates extends JavaPlugin implements CommandExecutor {
                 sender.sendMessage(ColorUtil.parse("&cCrate not found."));
                 return true;
             }
-            int amount = args.length >= 4 ? Integer.parseInt(args[3]) : 1;
+            int amount = 1;
+            if (args.length >= 4) {
+                try {
+                    amount = Integer.parseInt(args[3]);
+                } catch (NumberFormatException e) {
+                    sender.sendMessage(ColorUtil.parse("&cInvalid amount: " + args[3]));
+                    return true;
+                }
+            }
+            if (amount <= 0) {
+                sender.sendMessage(ColorUtil.parse("&cAmount must be greater than 0."));
+                return true;
+            }
             ItemStack key = crateManager.buildKey(crate);
-            key.setAmount(amount);
-            target.getInventory().addItem(key);
+            int remaining = amount;
+            int maxStack = Math.max(1, key.getMaxStackSize());
+            while (remaining > 0) {
+                int batch = Math.min(remaining, maxStack);
+                ItemStack stack = key.clone();
+                stack.setAmount(batch);
+                var overflow = target.getInventory().addItem(stack);
+                for (ItemStack extra : overflow.values()) {
+                    target.getWorld().dropItemNaturally(target.getLocation(), extra);
+                }
+                remaining -= batch;
+            }
             sender.sendMessage(ColorUtil.parse("&aGave &f" + amount + "x &a" + args[2] + " key to &f" + target.getName()));
             return true;
         }
