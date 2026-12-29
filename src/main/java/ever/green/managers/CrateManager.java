@@ -115,7 +115,7 @@ public class CrateManager {
     }
 
     public int getRewardRows(FileConfiguration config) {
-        return Math.clamp(config.getInt("gui.reward-rows", 3), 1, 3);
+        return Math.clamp(config.getInt("gui.reward-rows", 3), 1, 4);
     }
 
     public int getTotalSlots(FileConfiguration config) {
