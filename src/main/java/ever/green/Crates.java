@@ -9,12 +9,19 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-public final class Crates extends JavaPlugin implements CommandExecutor {
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
+
+public final class Crates extends JavaPlugin implements CommandExecutor, TabCompleter {
 
     private ConfigManager configManager;
     private CrateManager crateManager;
@@ -31,6 +38,7 @@ public final class Crates extends JavaPlugin implements CommandExecutor {
 
         if (getCommand("evergreencrates") != null) {
             getCommand("evergreencrates").setExecutor(this);
+            getCommand("evergreencrates").setTabCompleter(this);
         }
 
         getLogger().info("EvergreenCrates initialized cleanly.");
@@ -87,6 +95,9 @@ public final class Crates extends JavaPlugin implements CommandExecutor {
             }
             var crate = crateManager.getCrate(args[2]);
             if (crate == null) {
+                crate = crateManager.getCrateByKeyId(args[2]);
+            }
+            if (crate == null) {
                 sender.sendMessage(ColorUtil.parse("&cCrate not found."));
                 return true;
             }
@@ -131,6 +142,42 @@ public final class Crates extends JavaPlugin implements CommandExecutor {
         sender.sendMessage(ColorUtil.parse("&e/crates preview <cratename>"));
         sender.sendMessage(ColorUtil.parse("&e/crates reload"));
         return true;
+    }
+
+    @Override
+    public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
+        if (!sender.hasPermission("evergreencrates.admin")) return Collections.emptyList();
+        if (args.length == 1) {
+            return filterPrefix(List.of("editrewards", "givekey", "preview", "reload"), args[0]);
+        }
+        if (args.length == 2) {
+            if (args[0].equalsIgnoreCase("preview") || args[0].equalsIgnoreCase("editrewards")) {
+                return filterPrefix(new ArrayList<>(crateManager.getCrates().keySet()), args[1]);
+            }
+            if (args[0].equalsIgnoreCase("givekey")) {
+                List<String> names = new ArrayList<>();
+                for (Player p : Bukkit.getOnlinePlayers()) names.add(p.getName());
+                return filterPrefix(names, args[1]);
+            }
+        }
+        if (args.length == 3 && args[0].equalsIgnoreCase("givekey")) {
+            List<String> targets = new ArrayList<>(crateManager.getCrates().keySet());
+            for (String keyId : crateManager.getConfiguredKeyIds()) {
+                if (!targets.contains(keyId)) targets.add(keyId);
+            }
+            return filterPrefix(targets, args[2]);
+        }
+        return Collections.emptyList();
+    }
+
+    private List<String> filterPrefix(List<String> options, String prefix) {
+        String lower = prefix.toLowerCase(Locale.ENGLISH);
+        List<String> out = new ArrayList<>();
+        for (String opt : options) {
+            if (opt.toLowerCase(Locale.ENGLISH).startsWith(lower)) out.add(opt);
+        }
+        Collections.sort(out);
+        return out;
     }
 
     public ConfigManager getConfigManager() { return configManager; }
