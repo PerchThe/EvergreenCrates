@@ -44,6 +44,7 @@ public class CrateManager {
 
     public final NamespacedKey KEY_TAG;
     public final NamespacedKey EXCELLENT_KEY_PDC;
+    private final List<NamespacedKey> LEGACY_KEY_PDCS;
     private final NamespacedKey EDITOR_REWARD_KEY;
 
     public static class PreviewHolder implements InventoryHolder {
@@ -63,6 +64,11 @@ public class CrateManager {
         this.plugin = plugin;
         this.KEY_TAG = new NamespacedKey(plugin, "crate_key_id");
         this.EXCELLENT_KEY_PDC = new NamespacedKey("excellentcrates", "crate_key.id");
+        this.LEGACY_KEY_PDCS = List.of(
+                this.EXCELLENT_KEY_PDC,
+                new NamespacedKey("excellentcrates", "key.id"),
+                new NamespacedKey("excellentcrates", "crate_key_id")
+        );
         this.EDITOR_REWARD_KEY = new NamespacedKey(plugin, "editor_reward_key");
         loadCrates();
     }
@@ -632,6 +638,70 @@ public class CrateManager {
         return false;
     }
 
+    private String readLegacyPdcId(PersistentDataContainer pdc) {
+        for (NamespacedKey key : LEGACY_KEY_PDCS) {
+            if (pdc.has(key, PersistentDataType.STRING)) {
+                String val = pdc.get(key, PersistentDataType.STRING);
+                if (val != null && !val.isBlank()) return val.trim();
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Resolves a legacy ExcellentCrates key ID to its canonical EvergreenCrates crate ID.
+     * Prefers primary crates (those that don't delegate via accepted-keys to another crate,
+     * e.g. tag_september over tag_christmas_2026).
+     */
+    private String resolveCanonicalCrateByLegacyId(String legacyId) {
+        if (legacyId == null || legacyId.isBlank()) return null;
+        String fallback = null;
+        List<String> sortedIds = new ArrayList<>(crates.keySet());
+        Collections.sort(sortedIds);
+        for (String id : sortedIds) {
+            FileConfiguration cfg = crates.get(id);
+            if (!matchesLegacyId(cfg, legacyId)) continue;
+            if (cfg.getStringList("key.accepted-keys").isEmpty()) {
+                return id;
+            }
+            if (fallback == null) fallback = id;
+        }
+        return fallback;
+    }
+
+    /**
+     * Resolves an EvergreenCrates key.id / crate ID / accepted-key ID (like tag_april_2023)
+     * to its canonical FileConfiguration so outdated keys can be refreshed to the current buildKey().
+     */
+    private FileConfiguration resolveCanonicalCrateByCurrentId(String keyId) {
+        if (keyId == null || keyId.isBlank()) return null;
+        String target = keyId.trim().toLowerCase(Locale.ENGLISH);
+
+        // 1. Direct match by configured key.id (e.g. "legacy_tag")
+        FileConfiguration byKeyId = getCrateByKeyId(target);
+        if (byKeyId != null) return byKeyId;
+
+        // 2. Direct crate file ID match (e.g. "evergreen", "vote", "tag_september")
+        FileConfiguration direct = crates.get(target);
+        if (direct != null) {
+            // If this crate defines a shared key.id (e.g. legacy_tag), buildKey(direct) already emits that key!
+            return direct;
+        }
+
+        // 3. Accepted-key match (e.g. old "tag_april_2023" key accepted by legacy_tag crates)
+        List<String> sortedIds = new ArrayList<>(crates.keySet());
+        Collections.sort(sortedIds);
+        for (String id : sortedIds) {
+            FileConfiguration cfg = crates.get(id);
+            for (String accepted : cfg.getStringList("key.accepted-keys")) {
+                if (accepted != null && accepted.trim().equalsIgnoreCase(target)) {
+                    return cfg;
+                }
+            }
+        }
+        return null;
+    }
+
     public String resolveKeyCrateId(ItemStack item) {
         if (item == null || !item.hasItemMeta()) return null;
         ItemMeta meta = item.getItemMeta();
@@ -641,16 +711,85 @@ public class CrateManager {
             return pdc.get(KEY_TAG, PersistentDataType.STRING);
         }
 
-        if (pdc.has(EXCELLENT_KEY_PDC, PersistentDataType.STRING)) {
-            String legacyId = pdc.get(EXCELLENT_KEY_PDC, PersistentDataType.STRING);
-            for (Map.Entry<String, FileConfiguration> entry : crates.entrySet()) {
-                if (matchesLegacyId(entry.getValue(), legacyId)) {
-                    return entry.getKey();
+        String legacyId = readLegacyPdcId(pdc);
+        if (legacyId != null) {
+            return resolveCanonicalCrateByLegacyId(legacyId);
+        }
+
+        return null;
+    }
+
+    public record KeyExchangeResult(int totalConverted, Map<String, Integer> byKeyLabel) {}
+
+    /**
+     * Exchanges all legacy ExcellentCrates keys and outdated EvergreenCrates keys in a player's
+     * inventory (storage + off-hand) in-place into fresh current EvergreenCrates keys.
+     * Strictly requires a valid server-signed PDC key tag (no anvil-rename forgery possible).
+     */
+    public KeyExchangeResult exchangeLegacyKeys(Player player) {
+        Map<String, Integer> counts = new LinkedHashMap<>();
+        int total = 0;
+
+        var inv = player.getInventory();
+        for (int slot = 0; slot < inv.getSize(); slot++) {
+            ItemStack item = inv.getItem(slot);
+            if (item == null || item.getType().isAir() || !item.hasItemMeta()) continue;
+            // Skip armor slots (36-39), include storage (0-35) and off-hand (40)
+            if (slot >= 36 && slot <= 39) continue;
+
+            FileConfiguration targetCrate = resolveConvertibleCrate(item);
+            if (targetCrate == null) continue;
+
+            ItemStack fresh = buildKey(targetCrate);
+            int amt = item.getAmount();
+            fresh.setAmount(amt);
+            inv.setItem(slot, fresh);
+
+            String label = friendlyKeyLabel(targetCrate);
+            counts.merge(label, amt, Integer::sum);
+            total += amt;
+        }
+
+        if (total > 0) {
+            player.updateInventory();
+        }
+        return new KeyExchangeResult(total, counts);
+    }
+
+    private FileConfiguration resolveConvertibleCrate(ItemStack item) {
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) return null;
+        PersistentDataContainer pdc = meta.getPersistentDataContainer();
+
+        // 1. Legacy ExcellentCrates PDC key -> always convert to fresh EvergreenCrates key
+        String legacyId = readLegacyPdcId(pdc);
+        if (legacyId != null) {
+            String crateId = resolveCanonicalCrateByLegacyId(legacyId);
+            if (crateId != null) {
+                return crates.get(crateId);
+            }
+        }
+
+        // 2. Existing EvergreenCrates PDC key -> convert if outdated format/ID (so it stacks with new keys)
+        if (pdc.has(KEY_TAG, PersistentDataType.STRING)) {
+            String keyId = pdc.get(KEY_TAG, PersistentDataType.STRING);
+            FileConfiguration target = resolveCanonicalCrateByCurrentId(keyId);
+            if (target != null) {
+                ItemStack fresh = buildKey(target);
+                if (!fresh.isSimilar(item)) {
+                    return target;
                 }
             }
         }
 
         return null;
+    }
+
+    private String friendlyKeyLabel(FileConfiguration crate) {
+        String rawName = crate.getString("key.name", getCrateId(crate));
+        String plain = PlainTextComponentSerializer.plainText().serialize(ColorUtil.parse(rawName)).trim();
+        if (plain.isEmpty()) return getCrateId(crate);
+        return plain;
     }
 
     public boolean isValidKeyForCrate(ItemStack item, String crateId) {
@@ -681,14 +820,12 @@ public class CrateManager {
         }
 
         // 2. ExcellentCrates legacy PDC key tag
-        if (pdc.has(EXCELLENT_KEY_PDC, PersistentDataType.STRING)) {
-            String legacyId = pdc.get(EXCELLENT_KEY_PDC, PersistentDataType.STRING);
-            if (legacyId != null) {
-                for (String allowedId : allowedCrateIds) {
-                    FileConfiguration cfg = crates.get(allowedId);
-                    if (matchesLegacyId(cfg, legacyId)) {
-                        return true;
-                    }
+        String legacyId = readLegacyPdcId(pdc);
+        if (legacyId != null) {
+            for (String allowedId : allowedCrateIds) {
+                FileConfiguration cfg = crates.get(allowedId);
+                if (matchesLegacyId(cfg, legacyId)) {
+                    return true;
                 }
             }
         }

@@ -7,3 +7,6 @@ commands:
     description: Master crate configuration and management command.
     aliases: [crate, ecr]
     permission: evergreencrates.admin
+  exchangekeys:
+    description: Exchange old physical crate keys in your inventory for new keys.
+    aliases: [convertkeys, updatekeys]
